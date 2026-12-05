@@ -23,10 +23,6 @@ n_pares <- 100
 # Geração de X ~ Binomial(50, 0.11) conforme Questão 1
 X_obs <- rbinom(n = n_pares, size = n_lote, prob = p_req)
 
-# Para emparelhar T com X mantendo T ~ N(62, 3.5^2) (Questão 3) e introduzindo
-# associação linear positiva entre carga de processamento (X) e temperatura (T):
-# Definimos um coeficiente estrutural rho_alvo = 0.70 e geramos o ruído normal
-# via Box-Muller (Questão 3) com desvio padrão ajustado para preservar Var(T) = 3.5^2.
 rho_alvo <- 0.70
 beta_1_teorico <- rho_alvo * (sd_T / sd_X)
 sd_erro <- sd_T * sqrt(1 - rho_alvo^2)
