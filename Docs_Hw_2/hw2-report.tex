@@ -1,0 +1,213 @@
+\documentclass[12pt,a4paper]{article}
+
+% --- PACOTES DE FONTE E IDIOMA ---
+\usepackage{mathptmx} % Fonte Times New Roman
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage{booktabs} 
+\usepackage{siunitx} 
+\usepackage{minted}
+\usepackage{listings}
+\usepackage{graphicx} 
+\usepackage{caption}
+\usepackage{multirow} 
+\usepackage{hyperref}
+\usepackage{verbatim} 
+\usepackage[alf]{abntex2cite} % Citações no padrão ABNT (Autor, Ano)
+
+% --- MARGENS E ESPAÇAMENTO ---
+\usepackage[top=3cm, bottom=2cm, left=3cm, right=2cm]{geometry} 
+\usepackage{setspace}
+\onehalfspacing
+
+% --- FORMATAÇÃO DE TÍTULOS E PARÁGRAFOS (ABNT) ---
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\fontsize{12}{15}\bfseries\uppercase}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\fontsize{12}{15}\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\fontsize{12}{15}\itshape}{\thesubsubsection}{1em}{}
+
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+
+% --- CONFIGURAÇÃO DE LEGENDAS (ABNT) ---
+\usepackage[font=small, labelfont=bf, labelsep=endash]{caption}
+
+% --- OUTROS UTILITÁRIOS ---
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{subcaption}
+\usepackage{cleveref}
+
+\crefname{equation}{equação}{equações}
+\crefname{figure}{figura}{figuras}
+\crefname{table}{tabela}{tabelas}
+\crefname{section}{seção}{seções}
+\crefname{chapter}{capítulo}{capítulos}
+%\crefname{subsection}{subseção}{subseções}
+%\crefname{subsubsection}{subsubseção}{subsubseções}
+\crefname{listing}{código}{códigos}
+\crefname{appendix}{apêndice}{apêndices}
+\crefname{enumi}{item}{itens}
+
+% Redefinição das conjunções para o português
+\newcommand{\crefpairconjunction}{ e }
+\newcommand{\crefmiddleconjunction}{, }
+\newcommand{\creflastconjunction}{ e }
+\newcommand{\crefrangeconjunction}{ a }
+
+\begin{document}
+
+\input{frontpage.tex}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section*{INTRODUÇÃO}\label{sec:introducao}
+\addcontentsline{toc}{section}{INTRODUÇÃO}
+
+\section{QUESTÃO 1: Modelagem probabilística das requisições}
+\label{sec:questao1}
+
+\subsection{Distribuição de probabilidade e seus parâmetros}
+
+\subsection{Representação gráfica da PMF e da CDF}
+
+\subsection{Valor esperado, variância e desvio padrão}
+
+\subsection{Cálculo das probabilidades}
+
+\subsubsection{$P(X \geq 20)$}
+
+\subsubsection{$P(30 < X < 43)$}
+
+\subsubsection{$P(X = 31)$}
+
+\subsection{Estimação por máxima verossimilhança}
+
+\subsubsection{Função de verossimilhança}
+
+\subsubsection{Log-verossimilhança e derivação do estimador}
+
+\subsubsection{Simulação da amostra e estimação do parâmetro}
+
+\subsubsection{Comparação entre o estimador e o valor teórico}
+
+
+\section{QUESTÃO 2: Modelagem dos alertas críticos}
+\label{sec:questao2}
+
+\subsection{Determinação dos parâmetros e aproximação de Poisson}
+
+\subsection{Comparação do valor esperado e da variância}
+
+\subsection{Simulação e avaliação da aproximação de Poisson}
+
+
+\section{QUESTÃO 3: Modelagem da temperatura da CPU}
+\label{sec:questao3}
+
+\subsection{Implementação da transformação de Box-Muller}
+
+\subsubsection{Geração de variáveis aleatórias uniformes}
+
+\subsubsection{Transformação em variáveis normais padrão}
+
+\subsubsection{Conversão para temperaturas da CPU}
+
+\subsection{Simulação das temperaturas da CPU}
+
+\subsection{Temperatura crítica e análise estatística}
+
+\subsubsection{Média amostral}
+
+\subsubsection{Desvio padrão amostral}
+
+\subsubsection{Valores mínimo e máximo}
+
+\subsubsection{Probabilidades empíricas e teóricas}
+
+\subsubsection{Probabilidade de exceder a temperatura crítica}
+
+\subsection{Histogramas e comparação com a densidade teórica}
+
+
+\section{QUESTÃO 4: Correlação e regressão linear simples}
+\label{sec:questao4}
+
+\subsection{Geração da amostra de observações emparelhadas}
+
+\subsection{Gráfico de dispersão e correlação de Pearson}
+
+\subsection{Ajuste da regressão linear simples por OLS}
+
+\subsection{Qualidade do ajuste e limitações do modelo}
+
+\section*{CONCLUSÃO}\label{sec:conclusao}
+\addcontentsline{toc}{section}{CONCLUSÃO}
+
+\newpage
+\appendix
+\section*{APÊNDICES}\label{sec:apendices}
+\addcontentsline{toc}{section}{APÊNDICES}
+
+\section{CÓDIGO FONTE EM R UTILIZADO NAS ANÁLISES}
+
+\begin{table}[H]
+    \centering
+    \caption{Scripts em R utilizados para cada questão do relatório.}
+    \label{tab:scripts}
+    \begin{tabular}{l | cc}
+        \toprule
+        \textbf{Membro} & \textbf{Questão} & \textbf{Script em R} \\
+        \midrule
+        Davi S. T. Magalhães & 1 e 4 & Q\_1.R e Q\_4.R \\
+        Giovanni G. R. Milan & 3 & Q\_3.R \\
+        Gustavo O. Seabra & 2 e 4 & Q\_2.R \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Script questões 1 (Q\_1.R)}
+\inputminted[
+    linenos,
+    breaklines,
+    breakanywhere,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\scriptsize,
+]{r}{../codigos/Homework_2/Q_1.R}
+
+\subsection{Script questões 2 (Q\_2.R)}
+\inputminted[
+    linenos,
+    breaklines,
+    breakanywhere,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\scriptsize,
+]{r}{../codigos/Homework_2/Q_1.R}
+
+\subsection{Script questões 3 (Q\_3.R)}
+\inputminted[
+    linenos,
+    breaklines,
+    breakanywhere,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\scriptsize,
+]{r}{../codigos/Homework_2/Q_1.R}
+
+\subsection{Script questões 4 (Q\_4.R)}
+\inputminted[
+    linenos,
+    breaklines,
+    breakanywhere,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\scriptsize,
+]{r}{../codigos/Homework_2/Q_1.R}
+
+\bibliography{refs}
+\end{document}
