@@ -23,12 +23,12 @@ c = 2.212465
 n <- 25
 
 #-------------------------------------------------------------------------------
-# item 1: Poison
+# item 1: Poisson
 
 #Calcule N e palerta. Obtenha uma aproximação de Poisson para a distribuição de
 #Y e escreva a respectiva PMF. Comente a adequação da aproximação
 #-------------------------------------------------------------------------------
-#requizições por dia
+#requisições por dia
 N =  round(m * 1000000)
 #probabilidade de alerta critico de cada requisição
 P_alerta = c/N
@@ -43,7 +43,7 @@ cdf_Y_bin <- pbinom(q = suporte_Y, size = N, prob = P_alerta)
 
 # Cálculo da PMF e da CDF para todo o suporte
 # como é relacionado aos alertas criticos, uso a media de alertas criticos
-# ~poison(c)  -> Py(k) = exp(-c)*c^k / k!
+# ~poisson(c)  -> Py(k) = exp(-c)*c^k / k!
 pmf_Y_poison <- dpois(x = suporte_Y, lambda = c)
 cdf_Y_poison <- ppois(q = suporte_Y, lambda = c, lower.tail = TRUE)
 
@@ -65,7 +65,7 @@ cdf_Y_poison <- ppois(q = suporte_Y, lambda = c, lower.tail = TRUE)
 E_Y_bin = N*P_alerta
 VAR_Y_bin = N*P_alerta*(1-P_alerta)
 
-#poison
+#poisson
 #E[Y] = lambda
 #Var[Y] =lambda
 E_Y_poison = c
@@ -75,13 +75,13 @@ cat("Probabilidades das aproximações \n\n")
 cat("Binomial, distribuição exata:\n")
 cat("Esperança: ", E_Y_bin, "\n")
 cat("Variancia: ", VAR_Y_bin, "\n\n")
-cat("Aproximação de poison:\n")
+cat("Aproximação de Poisson:\n")
 cat("Esperança: ", E_Y_poison, "\n")
 cat("Variancia: ", VAR_Y_poison, "\n\n")
 
 
 #-------------------------------------------------------------------------------
-# item 3: Poison
+# item 3: Poisson
 
 #Utilizando R, simule pelo menos 10.000 dias de operação a partir da distribuição
 #Binomial exata. Construa um gráfico comparando as frequências relativas observadas
@@ -91,7 +91,7 @@ cat("Variancia: ", VAR_Y_poison, "\n\n")
 # Fixação da semente para reprodutibilidade dos resultados
 set.seed(578412)
 
-#calculando as 10000 amostras aleatórias segundo a distribuição binomiaç
+#calculando as 10000 amostras aleatórias segundo a distribuição binomial
 quant_amostras = 10000
 #tirando 10000 amostras aleatórias
 randon_bin <- rbinom(n = quant_amostras, size = N, prob = P_alerta)
@@ -103,7 +103,7 @@ freq_relat <- cont_bin / quant_amostras
 
 # Completa com zeros à direita
 freq_relat <- c(freq_relat, rep(0, max(0, n - length(freq_relat)+1)))
-#´plotando as dias distribuições
+#plotando as duas distribuições
 barplot(rbind(freq_relat, pmf_Y_poison),
         beside = TRUE,
         names.arg = suporte_Y,

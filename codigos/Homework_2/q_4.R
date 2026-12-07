@@ -24,7 +24,7 @@ n_pares <- 100
 # Geração de X ~ Binomial(50, 0.11) conforme Questão 1
 X_obs <- rbinom(n = n_pares, size = n_lote, prob = p_req)
 
-rho_alvo <- 0.75
+rho_alvo <- 0.70
 beta_1_teorico <- rho_alvo * (sd_T / sd_X)
 sd_erro <- sd_T * sqrt(1 - rho_alvo^2)
 
@@ -41,7 +41,7 @@ dados_q4 <- data.frame(X = X_obs, T_cpu = T_obs)
 
 # ITEM 2: GRÁFICO DE DISPERSÃO E CORRELAÇÃO LINEAR DE PEARSON
 
-cor_pearson <- cor(dados_q4$X, dados_q4$T_cpu, method = "pearson") # p = 0.6307
+cor_pearson <- cor(dados_q4$X, dados_q4$T_cpu, method = "pearson") # r = 0.6307
 teste_cor   <- cor.test(dados_q4$X, dados_q4$T_cpu)
 
 cat("--- QUESTÃO 4: ANÁLISE DE CORRELAÇÃO ---\n")
@@ -66,7 +66,7 @@ grafico_regressao <- ggplot(dados_q4, aes(x = X, y = T_cpu)) +
   geom_point(color = "steelblue", size = 2.2, alpha = 0.8) +
   geom_smooth(method = "lm", se = TRUE, color = "darkred", fill = "pink", alpha = 0.25) +
   labs(
-    title = "Regressão Linear Simples: Temperatura da CPU (T) vs. Requisições Adicionais (X)",
+    title = "Regressão Linear Simples:\nTemperatura da CPU (T) vs. Requisições Adicionais (X)",
     subtitle = sprintf("n = 100 | r = %.3f | R² = %.3f | T_hat = %.2f + %.2fX",
                        cor_pearson, resumo_ols$r.squared, beta_0, beta_1),
     x = "Requisições com processamento adicional (X)",
