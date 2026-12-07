@@ -1,0 +1,119 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{c+c1}{\PYGZsh{} ==============================================================================}
+\PYG{c+c1}{\PYGZsh{} HOMEWORK 2 \PYGZhy{} QUESTÃO 2}
+\PYG{c+c1}{\PYGZsh{} Matrícula de referência (M): 578412}
+
+\PYG{c+c1}{\PYGZsh{}O serviço web também registra alertas críticos associados às requisições recebidas.}
+\PYG{c+c1}{\PYGZsh{}Considere m = E[X] e c = DP(X), em que X é definido na Questão 1. Suponha que o serviço}
+\PYG{c+c1}{\PYGZsh{}recebe N = round(m × 106) requisições por dia e que cada requisição gera, }
+\PYG{c+c1}{\PYGZsh{}independentemente das restantes, um alerta crítico com probabilidade palerta = c/N∗.}
+\PYG{c+c1}{\PYGZsh{}Denote por Y o número de alertas críticos gerados por dia}
+\PYG{c+c1}{\PYGZsh{} ==============================================================================}
+
+
+\PYG{n+nf}{rm}\PYG{p}{(}\PYG{n}{list}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf}{ls}\PYG{p}{())}\PYG{+w}{ }\PYG{c+c1}{\PYGZsh{}Cleaning environment}
+\PYG{n+nf}{cat}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}\PYGZbs{}014\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nf}{library}\PYG{p}{(}\PYG{n}{ggplot2}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Enunciado, obtendo os parametros da questão 1.}
+\PYG{c+c1}{\PYGZsh{}ESPERANÇA de x}
+\PYG{n}{m}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{5.5}
+\PYG{c+c1}{\PYGZsh{}DESVIO PADRÂO de x}
+\PYG{n}{c}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{2.212465}
+\PYG{c+c1}{\PYGZsh{}numero de amostras}
+\PYG{n}{n}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{l+m}{25}
+
+\PYG{c+c1}{\PYGZsh{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}}
+\PYG{c+c1}{\PYGZsh{} item 1: Poison}
+
+\PYG{c+c1}{\PYGZsh{}Calcule N e palerta. Obtenha uma aproximação de Poisson para a distribuição de}
+\PYG{c+c1}{\PYGZsh{}Y e escreva a respectiva PMF. Comente a adequação da aproximação}
+\PYG{c+c1}{\PYGZsh{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}}
+\PYG{c+c1}{\PYGZsh{}requizições por dia}
+\PYG{n}{N}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{  }\PYG{n+nf}{round}\PYG{p}{(}\PYG{n}{m}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{l+m}{1000000}\PYG{p}{)}
+\PYG{c+c1}{\PYGZsh{}probabilidade de alerta critico de cada requisição}
+\PYG{n}{P\PYGZus{}alerta}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{c}\PYG{o}{/}\PYG{n}{N}
+
+\PYG{c+c1}{\PYGZsh{} Definição do suporte de X: S\PYGZus{}X = \PYGZob{}0, 1, ..., 50\PYGZcb{}}
+\PYG{n}{suporte\PYGZus{}Y}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{l+m}{0}\PYG{o}{:}\PYG{n}{n}
+
+\PYG{c+c1}{\PYGZsh{} Cálculo da PMF e da CDF para todo o suporte}
+\PYG{c+c1}{\PYGZsh{} \PYGZti{}binom(N,P\PYGZus{}alerta)}
+\PYG{n}{pmf\PYGZus{}Y\PYGZus{}bin}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{dbinom}\PYG{p}{(}\PYG{n}{x}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{suporte\PYGZus{}Y}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{size}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{N}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{prob}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{P\PYGZus{}alerta}\PYG{p}{)}
+\PYG{n}{cdf\PYGZus{}Y\PYGZus{}bin}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{pbinom}\PYG{p}{(}\PYG{n}{q}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{suporte\PYGZus{}Y}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{size}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{N}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{prob}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{P\PYGZus{}alerta}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Cálculo da PMF e da CDF para todo o suporte}
+\PYG{c+c1}{\PYGZsh{} como é relacionado aos alertas criticos, uso a media de alertas criticos}
+\PYG{c+c1}{\PYGZsh{} \PYGZti{}poison(c)  \PYGZhy{}\PYGZgt{} Py(k) = exp(\PYGZhy{}c)*c\PYGZca{}k / k!}
+\PYG{n}{pmf\PYGZus{}Y\PYGZus{}poison}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{dpois}\PYG{p}{(}\PYG{n}{x}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{suporte\PYGZus{}Y}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{lambda}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{c}\PYG{p}{)}
+\PYG{n}{cdf\PYGZus{}Y\PYGZus{}poison}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{ppois}\PYG{p}{(}\PYG{n}{q}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{suporte\PYGZus{}Y}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{lambda}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{c}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{lower.tail}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k+kc}{TRUE}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{}a aproximação bate com o esperado}
+
+
+
+\PYG{c+c1}{\PYGZsh{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}}
+\PYG{c+c1}{\PYGZsh{} item 2: Poison}
+
+\PYG{c+c1}{\PYGZsh{}Calcule E[Y ] e Var(Y ) utilizando a distribuição exata e a aproximação de Poisson.}
+\PYG{c+c1}{\PYGZsh{}Compare os resultados}
+\PYG{c+c1}{\PYGZsh{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}}
+
+\PYG{c+c1}{\PYGZsh{}encontrando a esperança e a variancia pela formula}
+\PYG{c+c1}{\PYGZsh{}Binomial}
+\PYG{c+c1}{\PYGZsh{}E[Y] = n*p}
+\PYG{c+c1}{\PYGZsh{}Var[Y] = n*p*(1\PYGZhy{}p)}
+\PYG{n}{E\PYGZus{}Y\PYGZus{}bin}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{N}\PYG{o}{*}\PYG{n}{P\PYGZus{}alerta}
+\PYG{n}{VAR\PYGZus{}Y\PYGZus{}bin}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{N}\PYG{o}{*}\PYG{n}{P\PYGZus{}alerta}\PYG{o}{*}\PYG{p}{(}\PYG{l+m}{1}\PYG{o}{\PYGZhy{}}\PYG{n}{P\PYGZus{}alerta}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{}poison}
+\PYG{c+c1}{\PYGZsh{}E[Y] = lambda}
+\PYG{c+c1}{\PYGZsh{}Var[Y] =lambda}
+\PYG{n}{E\PYGZus{}Y\PYGZus{}poison}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{c}
+\PYG{n}{VAR\PYGZus{}Y\PYGZus{}poison}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{c}
+
+\PYG{n+nf}{cat}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Probabilidades das aproximações \PYGZbs{}n\PYGZbs{}n\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nf}{cat}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Binomial, distribuição exata:\PYGZbs{}n\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nf}{cat}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Esperança: \PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{E\PYGZus{}Y\PYGZus{}bin}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}\PYGZbs{}n\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nf}{cat}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Variancia: \PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{VAR\PYGZus{}Y\PYGZus{}bin}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}\PYGZbs{}n\PYGZbs{}n\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nf}{cat}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Aproximação de poison:\PYGZbs{}n\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nf}{cat}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Esperança: \PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{E\PYGZus{}Y\PYGZus{}poison}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}\PYGZbs{}n\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nf}{cat}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Variancia: \PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{VAR\PYGZus{}Y\PYGZus{}poison}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}\PYGZbs{}n\PYGZbs{}n\PYGZdq{}}\PYG{p}{)}
+
+
+\PYG{c+c1}{\PYGZsh{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}}
+\PYG{c+c1}{\PYGZsh{} item 3: Poison}
+
+\PYG{c+c1}{\PYGZsh{}Utilizando R, simule pelo menos 10.000 dias de operação a partir da distribuição}
+\PYG{c+c1}{\PYGZsh{}Binomial exata. Construa um gráfico comparando as frequências relativas observadas}
+\PYG{c+c1}{\PYGZsh{}do número diário de alertas com a PMF da distribuição de Poisson e avalie a qualidade}
+\PYG{c+c1}{\PYGZsh{}da aproximação}
+\PYG{c+c1}{\PYGZsh{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}}
+\PYG{c+c1}{\PYGZsh{} Fixação da semente para reprodutibilidade dos resultados}
+\PYG{n+nf}{set.seed}\PYG{p}{(}\PYG{l+m}{578412}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{}calculando as 10000 amostras aleatórias segundo a distribuição binomiaç}
+\PYG{n}{quant\PYGZus{}amostras}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{10000}
+\PYG{c+c1}{\PYGZsh{}tirando 10000 amostras aleatórias}
+\PYG{n}{randon\PYGZus{}bin}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{rbinom}\PYG{p}{(}\PYG{n}{n}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{quant\PYGZus{}amostras}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{size}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{N}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{prob}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{P\PYGZus{}alerta}\PYG{p}{)}
+\PYG{c+c1}{\PYGZsh{}contando quantos de cada numero há}
+\PYG{n}{cont\PYGZus{}bin}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{table}\PYG{p}{(}\PYG{n}{randon\PYGZus{}bin}\PYG{p}{)}
+\PYG{c+c1}{\PYGZsh{}obtendo a frequencia relativa}
+\PYG{n}{freq\PYGZus{}relat}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n}{cont\PYGZus{}bin}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{n}{quant\PYGZus{}amostras}
+
+
+\PYG{c+c1}{\PYGZsh{} Completa com zeros à direita}
+\PYG{n}{freq\PYGZus{}relat}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{c}\PYG{p}{(}\PYG{n}{freq\PYGZus{}relat}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nf}{rep}\PYG{p}{(}\PYG{l+m}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nf}{max}\PYG{p}{(}\PYG{l+m}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{length}\PYG{p}{(}\PYG{n}{freq\PYGZus{}relat}\PYG{p}{)}\PYG{l+m}{+1}\PYG{p}{)))}
+\PYG{c+c1}{\PYGZsh{}´plotando as dias distribuições}
+\PYG{n+nf}{barplot}\PYG{p}{(}\PYG{n+nf}{rbind}\PYG{p}{(}\PYG{n}{freq\PYGZus{}relat}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{pmf\PYGZus{}Y\PYGZus{}poison}\PYG{p}{),}
+\PYG{+w}{        }\PYG{n}{beside}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k+kc}{TRUE}\PYG{p}{,}
+\PYG{+w}{        }\PYG{n}{names.arg}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{suporte\PYGZus{}Y}\PYG{p}{,}
+\PYG{+w}{        }\PYG{n}{col}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf}{c}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}blue\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}red\PYGZdq{}}\PYG{p}{),}
+\PYG{+w}{        }\PYG{n}{xlab}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Número de alertas\PYGZdq{}}\PYG{p}{,}
+\PYG{+w}{        }\PYG{n}{ylab}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Probabilidade\PYGZdq{}}\PYG{p}{,}
+\PYG{+w}{        }\PYG{n}{main}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Comparação entre Binomial e Poisson\PYGZdq{}}\PYG{p}{,}
+\PYG{+w}{        }\PYG{n}{legend.text}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf}{c}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Binomial\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Poisson\PYGZdq{}}\PYG{p}{))}
+
+
+
+\end{MintedVerbatim}

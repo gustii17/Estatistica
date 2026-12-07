@@ -1,15 +1,15 @@
 \begin{MintedVerbatim}[commandchars=\\\{\}]
 \PYG{c+c1}{\PYGZsh{} Matriculas: 554934, 546474, 578412}
 
-\PYG{n+nf}{library}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}rstudioapi\PYGZdq{}}\PYG{p}{)}\PYG{+w}{ }
-
 \PYG{n+nf}{rm}\PYG{p}{(}\PYG{n}{list}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf}{ls}\PYG{p}{())}
 \PYG{n+nf}{options}\PYG{p}{(}\PYG{n}{digits}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{4}\PYG{p}{)}
 
-\PYG{c+c1}{\PYGZsh{} Carrega o dataset original}
+\PYG{c+c1}{\PYGZsh{} Define a pasta do script como diretório de trabalho}
 \PYG{n+nf}{library}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}rstudioapi\PYGZdq{}}\PYG{p}{)}\PYG{+w}{ }
 \PYG{n}{k}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{getSourceEditorContext}\PYG{p}{()}\PYG{o}{\PYGZdl{}}\PYG{n}{path}\PYG{+w}{ }
 \PYG{n+nf}{setwd}\PYG{p}{(}\PYG{n+nf}{dirname}\PYG{p}{(}\PYG{n}{k}\PYG{p}{))}\PYG{+w}{ }
+
+\PYG{c+c1}{\PYGZsh{} Carrega o dataset original}
 \PYG{n}{dados\PYGZus{}originais}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{read.csv}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}HW1\PYGZus{}bike\PYGZus{}sharing.csv\PYGZdq{}}\PYG{p}{)}
 
 \PYG{c+c1}{\PYGZsh{}folder\PYGZus{}path \PYGZlt{}\PYGZhy{} \PYGZdq{}C:\PYGZbs{}Users\PYGZbs{}GUSTAVO\PYGZbs{}OneDrive\PYGZbs{}trabalhos\PYGZbs{}faculdade\PYGZbs{}estatistica\PYGZbs{}Estatistica\PYGZbs{}codigos\PYGZbs{}Homework\PYGZus{}1\PYGZdq{}}
@@ -173,24 +173,40 @@
 \PYG{c+c1}{\PYGZsh{} 2.4 Gráficos}
 \PYG{n+nf}{cat}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}\PYGZbs{}n\PYGZbs{}n2.4 Gráficos\PYGZbs{}n\PYGZdq{}}\PYG{p}{)}
 
+\PYG{c+c1}{\PYGZsh{} Funções que desenham os gráficos (reutilizadas para a tela e para os PDFs)}
+\PYG{n}{plot\PYGZus{}histograma}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{k+kr}{function}\PYG{p}{()}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{  }\PYG{n+nf}{hist}\PYG{p}{(}\PYG{n}{total\PYGZus{}user}\PYG{p}{,}\PYG{+w}{ }
+\PYG{+w}{       }\PYG{n}{main}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Histograma: Total de Usuários\PYGZdq{}}\PYG{p}{,}
+\PYG{+w}{       }\PYG{n}{xlab}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Total de Usuários\PYGZdq{}}\PYG{p}{,}
+\PYG{+w}{       }\PYG{n}{ylab}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Frequência\PYGZdq{}}\PYG{p}{,}
+\PYG{+w}{       }\PYG{n}{col}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}steelblue\PYGZdq{}}\PYG{p}{,}
+\PYG{+w}{       }\PYG{n}{breaks}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{30}\PYG{p}{)}
+\PYG{+w}{  }\PYG{n+nf}{abline}\PYG{p}{(}\PYG{n}{v}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{q1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{col}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}red\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{lty}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{lwd}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{2}\PYG{p}{)}
+\PYG{+w}{  }\PYG{n+nf}{abline}\PYG{p}{(}\PYG{n}{v}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{q2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{col}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}green\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{lty}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{lwd}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{2}\PYG{p}{)}
+\PYG{+w}{  }\PYG{n+nf}{abline}\PYG{p}{(}\PYG{n}{v}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{q3}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{col}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}orange\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{lty}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{lwd}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{2}\PYG{p}{)}
+\PYG{+w}{  }\PYG{n+nf}{legend}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}topleft\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nf}{c}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Q1\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Q2\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Q3\PYGZdq{}}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{col}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf}{c}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}red\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}green\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}orange\PYGZdq{}}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{lty}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{2}\PYG{p}{)}
+\PYG{p}{\PYGZcb{}}
+
+\PYG{n}{plot\PYGZus{}boxplot}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{k+kr}{function}\PYG{p}{()}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{  }\PYG{n+nf}{boxplot}\PYG{p}{(}\PYG{n}{total\PYGZus{}user}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{main}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Boxplot: Total de Usuários\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{ylab}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Total de Usuários\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{col}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}steelblue\PYGZdq{}}\PYG{p}{)}
+\PYG{p}{\PYGZcb{}}
+
+\PYG{c+c1}{\PYGZsh{} Mostra na tela (lado a lado)}
 \PYG{n+nf}{par}\PYG{p}{(}\PYG{n}{mfrow}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf}{c}\PYG{p}{(}\PYG{l+m}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m}{2}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{mar}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf}{c}\PYG{p}{(}\PYG{l+m}{4}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m}{4}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m}{2}\PYG{p}{))}
-
-\PYG{c+c1}{\PYGZsh{} Histograma}
-\PYG{n+nf}{hist}\PYG{p}{(}\PYG{n}{total\PYGZus{}user}\PYG{p}{,}\PYG{+w}{ }
-\PYG{+w}{     }\PYG{n}{main}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Histograma: Total de Usuários\PYGZdq{}}\PYG{p}{,}
-\PYG{+w}{     }\PYG{n}{xlab}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Total de Usuários\PYGZdq{}}\PYG{p}{,}
-\PYG{+w}{     }\PYG{n}{ylab}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Frequência\PYGZdq{}}\PYG{p}{,}
-\PYG{+w}{     }\PYG{n}{col}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}steelblue\PYGZdq{}}\PYG{p}{,}
-\PYG{+w}{     }\PYG{n}{breaks}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{30}\PYG{p}{)}
-\PYG{n+nf}{abline}\PYG{p}{(}\PYG{n}{v}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{q1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{col}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}red\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{lty}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{lwd}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{2}\PYG{p}{)}
-\PYG{n+nf}{abline}\PYG{p}{(}\PYG{n}{v}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{q2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{col}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}green\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{lty}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{lwd}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{2}\PYG{p}{)}
-\PYG{n+nf}{abline}\PYG{p}{(}\PYG{n}{v}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{q3}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{col}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}orange\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{lty}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{lwd}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{2}\PYG{p}{)}
-\PYG{n+nf}{legend}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}topleft\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nf}{c}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Q1\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Q2\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Q3\PYGZdq{}}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{col}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf}{c}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}red\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}green\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}orange\PYGZdq{}}\PYG{p}{),}\PYG{+w}{ }\PYG{n}{lty}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{2}\PYG{p}{)}
-
-\PYG{c+c1}{\PYGZsh{} Boxplot}
-\PYG{n+nf}{boxplot}\PYG{p}{(}\PYG{n}{total\PYGZus{}user}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{main}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Boxplot: Total de Usuários\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{ylab}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Total de Usuários\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{col}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}steelblue\PYGZdq{}}\PYG{p}{)}
-
+\PYG{n+nf}{plot\PYGZus{}histograma}\PYG{p}{()}
+\PYG{n+nf}{plot\PYGZus{}boxplot}\PYG{p}{()}
 \PYG{n+nf}{par}\PYG{p}{(}\PYG{n}{mfrow}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf}{c}\PYG{p}{(}\PYG{l+m}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m}{1}\PYG{p}{))}
+
+\PYG{c+c1}{\PYGZsh{} Salva cada gráfico em um PDF separado (na pasta do script)}
+\PYG{n+nf}{pdf}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}histograma\PYGZus{}total\PYGZus{}user.pdf\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{width}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{7}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{height}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{5}\PYG{p}{)}
+\PYG{n+nf}{plot\PYGZus{}histograma}\PYG{p}{()}
+\PYG{n+nf}{dev.off}\PYG{p}{()}
+
+\PYG{n+nf}{pdf}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}boxplot\PYGZus{}total\PYGZus{}user.pdf\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{width}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{5}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{height}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{6}\PYG{p}{)}
+\PYG{n+nf}{plot\PYGZus{}boxplot}\PYG{p}{()}
+\PYG{n+nf}{dev.off}\PYG{p}{()}
+
+\PYG{n+nf}{cat}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Gráficos salvos em \PYGZsq{}histograma\PYGZus{}total\PYGZus{}user.pdf\PYGZsq{} e \PYGZsq{}boxplot\PYGZus{}total\PYGZus{}user.pdf\PYGZsq{}\PYGZbs{}n\PYGZdq{}}\PYG{p}{)}
 
 \PYG{c+c1}{\PYGZsh{} Medidas de forma}
 \PYG{n}{skewness\PYGZus{}val}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{mean}\PYG{p}{((}\PYG{n}{total\PYGZus{}user}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{mean}\PYG{p}{(}\PYG{n}{total\PYGZus{}user}\PYG{p}{))}\PYG{o}{\PYGZca{}}\PYG{l+m}{3}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{n+nf}{sd}\PYG{p}{(}\PYG{n}{total\PYGZus{}user}\PYG{p}{)}\PYG{o}{\PYGZca{}}\PYG{l+m}{3}

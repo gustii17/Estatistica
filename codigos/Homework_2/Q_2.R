@@ -33,16 +33,13 @@ N =  round(m * 1000000)
 #probabilidade de alerta critico de cada requisição
 P_alerta = c/N
 
-
 # Definição do suporte de X: S_X = {0, 1, ..., 50}
 suporte_Y <- 0:n
-
 
 # Cálculo da PMF e da CDF para todo o suporte
 # ~binom(N,P_alerta)
 pmf_Y_bin <- dbinom(x = suporte_Y, size = N, prob = P_alerta)
 cdf_Y_bin <- pbinom(q = suporte_Y, size = N, prob = P_alerta)
-
 
 # Cálculo da PMF e da CDF para todo o suporte
 # como é relacionado aos alertas criticos, uso a media de alertas criticos

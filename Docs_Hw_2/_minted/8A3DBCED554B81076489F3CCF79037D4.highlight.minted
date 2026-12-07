@@ -1,0 +1,105 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{c+c1}{\PYGZsh{} ==============================================================================}
+\PYG{c+c1}{\PYGZsh{} HOMEWORK 2 QUESTÃO 4}
+\PYG{c+c1}{\PYGZsh{} Matrícula de referência (M): 578412}
+\PYG{c+c1}{\PYGZsh{} ==============================================================================}
+\PYG{n+nf}{rm}\PYG{p}{(}\PYG{n}{list}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf}{ls}\PYG{p}{())}\PYG{+w}{ }\PYG{c+c1}{\PYGZsh{}Cleaning environment}
+\PYG{n+nf}{cat}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}\PYGZbs{}014\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nf}{library}\PYG{p}{(}\PYG{n}{ggplot2}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Parâmetros das Questões 1 e 3}
+\PYG{n}{M}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{l+m}{578412}
+\PYG{n}{n\PYGZus{}lote}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{l+m}{50}
+\PYG{n}{p\PYGZus{}req}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{l+m}{0.05}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{M}\PYG{+w}{ }\PYG{o}{\PYGZpc{}\PYGZpc{}}\PYG{+w}{ }\PYG{l+m}{100}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{l+m}{200}\PYG{+w}{   }\PYG{c+c1}{\PYGZsh{} 0.11}
+\PYG{n}{mu\PYGZus{}X}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n}{n\PYGZus{}lote}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{p\PYGZus{}req}\PYG{+w}{              }\PYG{c+c1}{\PYGZsh{} 5.5}
+\PYG{n}{sd\PYGZus{}X}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{sqrt}\PYG{p}{(}\PYG{n}{n\PYGZus{}lote}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{p\PYGZus{}req}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{p}{(}\PYG{l+m}{1}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{p\PYGZus{}req}\PYG{p}{))}\PYG{+w}{ }\PYG{c+c1}{\PYGZsh{} 2.212465}
+
+\PYG{n}{mu\PYGZus{}T}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{l+m}{62}
+\PYG{n}{sd\PYGZus{}T}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{l+m}{3.5}
+
+\PYG{c+c1}{\PYGZsh{} ITEM 1: GERAÇÃO DE n = 100 OBSERVAÇÕES EMPARELHADAS DE X E T}
+
+\PYG{n+nf}{set.seed}\PYG{p}{(}\PYG{l+m}{578412}\PYG{p}{)}
+\PYG{n}{n\PYGZus{}pares}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{l+m}{100}
+
+\PYG{c+c1}{\PYGZsh{} Geração de X \PYGZti{} Binomial(50, 0.11) conforme Questão 1}
+\PYG{n}{X\PYGZus{}obs}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{rbinom}\PYG{p}{(}\PYG{n}{n}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{n\PYGZus{}pares}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{size}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{n\PYGZus{}lote}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{prob}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{p\PYGZus{}req}\PYG{p}{)}
+
+\PYG{n}{rho\PYGZus{}alvo}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{l+m}{0.70}
+\PYG{n}{beta\PYGZus{}1\PYGZus{}teorico}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n}{rho\PYGZus{}alvo}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{sd\PYGZus{}T}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{n}{sd\PYGZus{}X}\PYG{p}{)}
+\PYG{n}{sd\PYGZus{}erro}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n}{sd\PYGZus{}T}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n+nf}{sqrt}\PYG{p}{(}\PYG{l+m}{1}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{rho\PYGZus{}alvo}\PYG{o}{\PYGZca{}}\PYG{l+m}{2}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Geração do ruído normal N(0, sd\PYGZus{}erro\PYGZca{}2) via transformação de Box\PYGZhy{}Muller}
+\PYG{n}{U1}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{runif}\PYG{p}{(}\PYG{n}{n\PYGZus{}pares}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{l+m}{2}\PYG{p}{)}
+\PYG{n}{U2}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{runif}\PYG{p}{(}\PYG{n}{n\PYGZus{}pares}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{l+m}{2}\PYG{p}{)}
+\PYG{n}{Z\PYGZus{}erro}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{c}\PYG{p}{(}\PYG{n+nf}{sqrt}\PYG{p}{(}\PYG{l+m}{\PYGZhy{}2}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n+nf}{log}\PYG{p}{(}\PYG{n}{U1}\PYG{p}{))}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n+nf}{cos}\PYG{p}{(}\PYG{l+m}{2}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{k+kc}{pi}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{U2}\PYG{p}{),}
+\PYG{+w}{            }\PYG{n+nf}{sqrt}\PYG{p}{(}\PYG{l+m}{\PYGZhy{}2}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n+nf}{log}\PYG{p}{(}\PYG{n}{U1}\PYG{p}{))}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n+nf}{sin}\PYG{p}{(}\PYG{l+m}{2}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{k+kc}{pi}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{U2}\PYG{p}{))}
+\PYG{n}{erro}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n}{sd\PYGZus{}erro}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{Z\PYGZus{}erro}
+
+\PYG{n}{T\PYGZus{}obs}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n}{mu\PYGZus{}T}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{n}{beta\PYGZus{}1\PYGZus{}teorico}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{X\PYGZus{}obs}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{mu\PYGZus{}X}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{n}{erro}
+
+\PYG{n}{dados\PYGZus{}q4}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{data.frame}\PYG{p}{(}\PYG{n}{X}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{X\PYGZus{}obs}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{T\PYGZus{}cpu}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{T\PYGZus{}obs}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} ITEM 2: GRÁFICO DE DISPERSÃO E CORRELAÇÃO LINEAR DE PEARSON}
+
+\PYG{n}{cor\PYGZus{}pearson}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{cor}\PYG{p}{(}\PYG{n}{dados\PYGZus{}q4}\PYG{o}{\PYGZdl{}}\PYG{n}{X}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{dados\PYGZus{}q4}\PYG{o}{\PYGZdl{}}\PYG{n}{T\PYGZus{}cpu}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{method}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}pearson\PYGZdq{}}\PYG{p}{)}\PYG{+w}{ }\PYG{c+c1}{\PYGZsh{} p = 0.6307}
+\PYG{n}{teste\PYGZus{}cor}\PYG{+w}{   }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{cor.test}\PYG{p}{(}\PYG{n}{dados\PYGZus{}q4}\PYG{o}{\PYGZdl{}}\PYG{n}{X}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{dados\PYGZus{}q4}\PYG{o}{\PYGZdl{}}\PYG{n}{T\PYGZus{}cpu}\PYG{p}{)}
+
+\PYG{n+nf}{cat}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}\PYGZhy{}\PYGZhy{}\PYGZhy{} QUESTÃO 4: ANÁLISE DE CORRELAÇÃO \PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZbs{}n\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nf}{cat}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Coeficiente de Correlação de Pearson (r):\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nf}{round}\PYG{p}{(}\PYG{n}{cor\PYGZus{}pearson}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m}{4}\PYG{p}{),}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}\PYGZbs{}n\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nf}{cat}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}p\PYGZhy{}valor do teste de correlação:          \PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nf}{format.pval}\PYG{p}{(}\PYG{n}{teste\PYGZus{}cor}\PYG{o}{\PYGZdl{}}\PYG{n}{p.value}\PYG{p}{),}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}\PYGZbs{}n\PYGZbs{}n\PYGZdq{}}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} ITEM 3: AJUSTE DE REGRESSÃO LINEAR SIMPLES (OLS) E GRÁFICO DA RETA}
+
+\PYG{n}{modelo\PYGZus{}ols}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{lm}\PYG{p}{(}\PYG{n}{T\PYGZus{}cpu}\PYG{+w}{ }\PYG{o}{\PYGZti{}}\PYG{+w}{ }\PYG{n}{X}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{data}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{dados\PYGZus{}q4}\PYG{p}{)}
+\PYG{n}{resumo\PYGZus{}ols}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{summary}\PYG{p}{(}\PYG{n}{modelo\PYGZus{}ols}\PYG{p}{)}
+
+\PYG{n}{beta\PYGZus{}0}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{coef}\PYG{p}{(}\PYG{n}{modelo\PYGZus{}ols}\PYG{p}{)[}\PYG{l+m}{1}\PYG{p}{]}
+\PYG{n}{beta\PYGZus{}1}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{coef}\PYG{p}{(}\PYG{n}{modelo\PYGZus{}ols}\PYG{p}{)[}\PYG{l+m}{2}\PYG{p}{]}
+
+\PYG{n+nf}{cat}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}\PYGZhy{}\PYGZhy{}\PYGZhy{} REGRESSÃO LINEAR SIMPLES (OLS) \PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZbs{}n\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nf}{cat}\PYG{p}{(}\PYG{n+nf}{sprintf}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Equação ajustada: T\PYGZus{}hat = \PYGZpc{}.4f + \PYGZpc{}.4f * X\PYGZbs{}n\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{beta\PYGZus{}0}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{beta\PYGZus{}1}\PYG{p}{))}
+\PYG{n+nf}{print}\PYG{p}{(}\PYG{n}{resumo\PYGZus{}ols}\PYG{o}{\PYGZdl{}}\PYG{n}{coefficients}\PYG{p}{)}
+\PYG{n+nf}{cat}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}\PYGZbs{}n\PYGZdq{}}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Gráfico de dispersão com a reta de regressão OLS e intervalo de confiança}
+\PYG{n}{grafico\PYGZus{}regressao}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{ggplot}\PYG{p}{(}\PYG{n}{dados\PYGZus{}q4}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nf}{aes}\PYG{p}{(}\PYG{n}{x}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{X}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{y}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{T\PYGZus{}cpu}\PYG{p}{))}\PYG{+w}{ }\PYG{o}{+}
+\PYG{+w}{  }\PYG{n+nf}{geom\PYGZus{}point}\PYG{p}{(}\PYG{n}{color}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}steelblue\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{size}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{2.2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{alpha}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{0.8}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{+}
+\PYG{+w}{  }\PYG{n+nf}{geom\PYGZus{}smooth}\PYG{p}{(}\PYG{n}{method}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}lm\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{se}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k+kc}{TRUE}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{color}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}darkred\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{fill}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}pink\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{alpha}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{0.25}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{+}
+\PYG{+w}{  }\PYG{n+nf}{labs}\PYG{p}{(}
+\PYG{+w}{    }\PYG{n}{title}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Regressão Linear Simples: Temperatura da CPU (T) vs. Requisições Adicionais (X)\PYGZdq{}}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{subtitle}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf}{sprintf}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}n = 100 | r = \PYGZpc{}.3f | R² = \PYGZpc{}.3f | T\PYGZus{}hat = \PYGZpc{}.2f + \PYGZpc{}.2fX\PYGZdq{}}\PYG{p}{,}
+\PYG{+w}{                       }\PYG{n}{cor\PYGZus{}pearson}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{resumo\PYGZus{}ols}\PYG{o}{\PYGZdl{}}\PYG{n}{r.squared}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{beta\PYGZus{}0}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{beta\PYGZus{}1}\PYG{p}{),}
+\PYG{+w}{    }\PYG{n}{x}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Requisições com processamento adicional (X)\PYGZdq{}}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{y}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Temperatura da CPU (°C)\PYGZdq{}}
+\PYG{+w}{  }\PYG{p}{)}\PYG{+w}{ }\PYG{o}{+}
+\PYG{+w}{  }\PYG{n+nf}{theme\PYGZus{}minimal}\PYG{p}{()}
+
+\PYG{n+nf}{print}\PYG{p}{(}\PYG{n}{grafico\PYGZus{}regressao}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} ITEM 4: QUALIDADE DO AJUSTAMENTO (R² E ANÁLISE DE RESÍDUOS)}
+
+\PYG{n}{dados\PYGZus{}q4}\PYG{o}{\PYGZdl{}}\PYG{n}{Ajustado}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{fitted}\PYG{p}{(}\PYG{n}{modelo\PYGZus{}ols}\PYG{p}{)}
+\PYG{n}{dados\PYGZus{}q4}\PYG{o}{\PYGZdl{}}\PYG{n}{Residuo}\PYG{+w}{  }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{residuals}\PYG{p}{(}\PYG{n}{modelo\PYGZus{}ols}\PYG{p}{)}
+
+\PYG{n+nf}{cat}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}\PYGZhy{}\PYGZhy{}\PYGZhy{} QUALIDADE DO AJUSTAMENTO E RESÍDUOS \PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZbs{}n\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nf}{cat}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Coeficiente de Determinação (R²):         \PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nf}{round}\PYG{p}{(}\PYG{n}{resumo\PYGZus{}ols}\PYG{o}{\PYGZdl{}}\PYG{n}{r.squared}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m}{4}\PYG{p}{),}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}\PYGZbs{}n\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nf}{cat}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}R² Ajustado:                              \PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nf}{round}\PYG{p}{(}\PYG{n}{resumo\PYGZus{}ols}\PYG{o}{\PYGZdl{}}\PYG{n}{adj.r.squared}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m}{4}\PYG{p}{),}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}\PYGZbs{}n\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nf}{cat}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Erro Padrão Residual (RSE):               \PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nf}{round}\PYG{p}{(}\PYG{n}{resumo\PYGZus{}ols}\PYG{o}{\PYGZdl{}}\PYG{n}{sigma}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m}{4}\PYG{p}{),}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}°C\PYGZbs{}n\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nf}{cat}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Resumo dos Resíduos (Min, Q1, Med, Q3, Max):\PYGZbs{}n\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nf}{print}\PYG{p}{(}\PYG{n+nf}{summary}\PYG{p}{(}\PYG{n}{dados\PYGZus{}q4}\PYG{o}{\PYGZdl{}}\PYG{n}{Residuo}\PYG{p}{))}
+
+\PYG{c+c1}{\PYGZsh{} Gráfico diagnóstico de Resíduos vs. Valores Ajustados}
+\PYG{n}{grafico\PYGZus{}residuos}\PYG{+w}{ }\PYG{o}{\PYGZlt{}\PYGZhy{}}\PYG{+w}{ }\PYG{n+nf}{ggplot}\PYG{p}{(}\PYG{n}{dados\PYGZus{}q4}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nf}{aes}\PYG{p}{(}\PYG{n}{x}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Ajustado}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{y}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Residuo}\PYG{p}{))}\PYG{+w}{ }\PYG{o}{+}
+\PYG{+w}{  }\PYG{n+nf}{geom\PYGZus{}point}\PYG{p}{(}\PYG{n}{color}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}darkblue\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{size}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{alpha}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{0.8}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{+}
+\PYG{+w}{  }\PYG{n+nf}{geom\PYGZus{}hline}\PYG{p}{(}\PYG{n}{yintercept}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{linetype}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}dashed\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{color}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}darkred\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{linewidth}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m}{0.8}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{+}
+\PYG{+w}{  }\PYG{n+nf}{labs}\PYG{p}{(}
+\PYG{+w}{    }\PYG{n}{title}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Análise de Resíduos: Resíduos vs. Valores Ajustados\PYGZdq{}}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{subtitle}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Verificação de linearidade e homocedasticidade\PYGZdq{}}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{x}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Temperatura Ajustada pelo Modelo (°C)\PYGZdq{}}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{y}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}Resíduos (°C)\PYGZdq{}}
+\PYG{+w}{  }\PYG{p}{)}\PYG{+w}{ }\PYG{o}{+}
+\PYG{+w}{  }\PYG{n+nf}{theme\PYGZus{}minimal}\PYG{p}{()}
+
+\PYG{n+nf}{print}\PYG{p}{(}\PYG{n}{grafico\PYGZus{}residuos}\PYG{p}{)}
+\end{MintedVerbatim}

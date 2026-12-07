@@ -2,7 +2,8 @@
 # HOMEWORK 2 QUESTÃO 4
 # Matrícula de referência (M): 578412
 # ==============================================================================
-
+rm(list = ls()) #Cleaning environment
+cat("\014")
 library(ggplot2)
 
 # Parâmetros das Questões 1 e 3
@@ -40,7 +41,7 @@ dados_q4 <- data.frame(X = X_obs, T_cpu = T_obs)
 
 # ITEM 2: GRÁFICO DE DISPERSÃO E CORRELAÇÃO LINEAR DE PEARSON
 
-cor_pearson <- cor(dados_q4$X, dados_q4$T_cpu, method = "pearson")
+cor_pearson <- cor(dados_q4$X, dados_q4$T_cpu, method = "pearson") # p = 0.6307
 teste_cor   <- cor.test(dados_q4$X, dados_q4$T_cpu)
 
 cat("--- QUESTÃO 4: ANÁLISE DE CORRELAÇÃO ---\n")

@@ -4,9 +4,21 @@
 \usepackage{fontspec}
 \usepackage[portuguese, english, bidi=basic, provide=*]{babel}
 \babelprovide[import, onchar=ids fonts]{portuguese}
-\babelfont{rm}{Noto Serif}
-\babelfont{sf}{Noto Sans}
-\babelfont{tt}{Noto Sans Mono}
+
+\babelfont{rm}{Times New Roman}
+\babelfont{sf}{Arial}
+\babelfont{tt}{Consolas}
+\usepackage{booktabs} 
+\usepackage{siunitx} 
+\usepackage{minted}
+\usepackage{listings}
+\usepackage{graphicx} 
+\usepackage{caption}
+\usepackage{multirow} 
+\usepackage{hyperref}
+\usepackage{verbatim} 
+\usepackage[alf]{abntex2cite} % Citações no padrão ABNT (Autor, Ano)
+%\DeclareUnicodeCharacter{2217}{\ensuremath{\ast}}
 
 \usepackage{amsmath}
 \usepackage{amssymb}
@@ -265,7 +277,191 @@ Essa pequena discrepância é esperada e decorre da variabilidade amostral inere
 % --- ESTRUTURA DAS DEMAIS QUESTÕES ---
 \section{QUESTÃO 2: Modelagem dos alertas críticos}
 \label{sec:questao2}
-\textit{Seção reservada para a análise da aproximação de Poisson para os alertas críticos diários ($N = 5.500.000$ e $p_{\text{alerta}} = c/N$).}
+
+\subsection{Determinação dos parâmetros e aproximação de Poisson}
+
+Na questão 2, é denotado que o servidor web registra alertas críticos, e é pedido um estudo acerca do comportamento desses alertas críticos. Para tanto, alguns parâmetros iniciais são dados:
+
+\begin{enumerate}
+    \item Para a variável $X$ definida na questão anterior;
+    \item $m = E[X] = 5.5$, utilizado para calcular $N$;
+    \item $c = DP(X) = 2.212465$, ocorrência média de alertas críticos em um dia;
+    \item $N = \operatorname{round}(m \times 10^6) = 5500000$, número de requisições por dia;
+    \item $P_{\text{alerta}} = \frac{c}{N} = 4.022664 \times 10^-7$, probabilidade de uma requisição gerar um alerta;
+    \item Y, número de alertas críticos gerados por dia.
+\end{enumerate}
+
+Após os cálculos dos parâmetros, é possível compreender a variável 
+aleatória $Y$. Basicamente, como tenho o número total de requisições 
+em um dia $N$ e a probabilidade de uma requisição gerar um alerta 
+$p_{\text{alerta}}$, então $Y$ se distribui de forma exata como uma 
+distribuição binomial:
+\[Y \sim \operatorname{Bin}(N, p_{\text{alerta}})\]
+
+Essa distribuição representa a quantidade de sucessos $k$ que tenho 
+em $N$ tentativas, dada a probabilidade $p_{\text{alerta}}$.
+
+Entretanto, a distribuição de Poisson calcula a probabilidade de um 
+evento acontecer um certo número de vezes $k$, em determinado 
+intervalo de tempo, sabendo-se sua taxa média de ocorrência $\lambda$.
+
+Posso, então, aproximar a distribuição de $Y$, que representa o 
+número de alertas gerados por dia, considerando a taxa média de 
+ocorrência em um dia:
+
+\[\lambda = N \cdot p_{\text{alerta}} = c\]
+
+Ou seja,
+\[ Y \approx \operatorname{Poisson}(c)\]
+
+Essa aproximação norteará toda a questão.
+
+Para calcular, então, a PMF na aproximação de Poisson para Y, calculamos a probabilidade para k ocorrências:
+\[ P(Y = k) = \frac{\exp(-\lambda)*\lambda^k}{k!} = \frac{\exp(-2.212465)*2.212465^k}{k!} =  \frac{0.1094306*2.212465^k}{k!}\]
+
+A sequência de passos foi feita em R para conferir os resultados, conforme o código \ref{lst:pmf_poison}.
+
+\begin{listing}[H]
+\inputminted[
+    firstline=31,
+    lastline=50,
+    linenos,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\footnotesize,
+]{r}{../codigos/Homework_2/Q_2.R}
+\caption{Trecho do script em R para o cálculo da PMF de Poisson.}
+\label{lst:pmf_poison}
+\end{listing}
+
+Em resumo, obteve-se a aproximação $Y \approx \operatorname{Poisson}(2.212465)$ para os alertas críticos diários.
+
+\subsection{Comparação do valor esperado e da variância}
+
+
+Dadas a distribuição binomial e a aproximação de Poisson 
+apresentadas anteriormente, foram calculados o valor esperado 
+e a variância da seguinte forma:
+
+\textbf{Distribuição binomial:}
+\begin{itemize}
+    \item $\mathbf{E[Y]} = N \times p_{\text{alerta}} 
+    = 5500000 \times 4.022664 \times 10^{-7} 
+    = 2.212465$
+
+    \item $\mathbf{Var(Y)} = N \times p_{\text{alerta}} 
+    \times (1-p_{\text{alerta}})
+    = 2.212464$
+\end{itemize}
+
+\textbf{Distribuição de Poisson:}
+\begin{itemize}
+    \item $\mathbf{E[Y]} = \lambda = c = 2.212465$
+
+    \item $\mathbf{Var(Y)} = \lambda = c = 2.212465$
+\end{itemize}
+
+Nota-se uma grande semelhança entre as médias e variâncias das duas
+distribuições. O principal é que a esperança é idêntica, o que faz
+sentido, pois, do item 1, $c$ (esperança da Poisson) 
+$= N \times p_{\text{alerta}}$ (esperança da binomial),
+ressaltando a proximidade das duas.
+
+Já a variância foi constatada como muito semelhante, mas não igual,
+pois, matematicamente, enquanto a variância da Poisson continua
+igual à esperança, a da binomial é multiplicada pelo valor de
+$(1-p_{\text{alerta}})$. Pelo fato de $p_{\text{alerta}}$ ser
+próximo de zero, essa multiplicação fornecerá um resultado muito
+próximo ao da Poisson, mas não igual, ressaltando que há uma
+diferença entre ambas as distribuições, diferença essa que diminui
+quanto menor for a probabilidade de o evento crítico ocorrer,
+aproximando a Poisson da binomial.
+
+Foi feita, então, uma verificação em R para conferir o resultado, conforme o código \ref{lst:eesperança}.
+
+\begin{listing}[H]
+\inputminted[
+    firstline=62,
+    lastline=72,
+    linenos,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\footnotesize,
+]{r}{../codigos/Homework_2/Q_2.R}
+\caption{Trecho do script em R para comparação da esperança e da variância calculadas pela distribuição binomial e pela Poisson.}
+\label{lst:eesperança}
+\end{listing}
+
+
+As duas distribuições apresentaram a mesma esperança e variâncias praticamente iguais.
+
+\subsection{Simulação e avaliação da aproximação de Poisson}
+
+Por último, para a comparação das distribuições de Poisson e binomial, foi simulada uma distribuição binomial com 10000 dias. A partir desses eventos aleatórios e independentes,
+foi contada a quantidade de dias em que ocorreram k alertas críticos, e essa quantidade foi dividida pelo total para se obter a frequência relativa de cada k. O cálculo foi feito seguindo o código \ref{lst:frequencia_relativa},
+com a amostragem aleatória resultando na tabela \ref{tab:frequencia_alertas}.
+\begin{center}
+    % Código à esquerda
+    \begin{minipage}[t]{0.55\textwidth}
+        \vspace{0pt}
+        \inputminted[
+            firstline=94,
+            lastline=101,
+            linenos,
+            frame=lines,
+            framesep=2mm,
+            fontsize=\scriptsize,
+            breaklines
+        ]{r}{../codigos/Homework_2/Q_2.R}
+
+        \captionof{listing}{Trecho do script em R para o cálculo da frequência relativa de amostras aleatórias da distribuição binomial}
+        \label{lst:frequencia_relativa}
+    \end{minipage}
+    \hfill
+    % Tabela à direita
+    \begin{minipage}[t]{0.40\textwidth}
+        \vspace{0pt}
+        \centering
+        \label{tab:frequencia_alertas}
+
+        \small
+        \begin{tabular}{cc}
+            \toprule
+            \textbf{Alertas/dia} & \textbf{Nº de dias} \\
+            \midrule
+            0  & 1114 \\
+            1  & 2464 \\
+            2  & 2656 \\
+            3  & 1974 \\
+            4  & 1053 \\
+            5  & 473  \\
+            6  & 163  \\
+            7  & 78   \\
+            8  & 15   \\
+            9  & 7    \\
+            10 & 3    \\
+            \midrule
+            \textbf{Total} & \textbf{10000} \\
+            \bottomrule
+        \end{tabular}
+        \captionof{table}{Amostragem aleatória binomial}
+    \end{minipage}
+\end{center}
+Esse cálculo foi, então, comparado à probabilidade teórica de Poisson por meio do gráfico \ref{fig:binomial/poison}.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{assets/binomial_poison.pdf}
+    \caption{Gráfico de comparação entre amostras aleatórias de acordo com a dispersão binomial e a distribuição teórica de Poisson}
+    \label{fig:binomial/poison}
+\end{figure}
+
+É possível notar, pelo gráfico, um maior número de ocorrências próximo a 2, o que está de acordo com a esperança calculada. Assim, o gráfico comprova a comparação anterior: a aproximação de Poisson é muito parecida com a amostragem binomial, com a diferença de um erro bem pequeno, provavelmente o que causa a variância pouco diferente.
+Isso confirma que, para a quantidade de alertas críticos em um dia, seria possível a utilização da aproximação pela distribuição de Poisson.
+
+
+A simulação de 10000 dias apresentou resultados próximos aos da distribuição de Poisson.
 
 \section{QUESTÃO 3: Modelagem da temperatura da CPU}
 \label{sec:questao3}
@@ -273,7 +469,351 @@ Essa pequena discrepância é esperada e decorre da variabilidade amostral inere
 
 \section{QUESTÃO 4: Correlação e regressão linear simples}
 \label{sec:questao4}
-\textit{Seção reservada para a análise de correlação de Pearson e ajuste do modelo de regressão linear simples por Mínimos Quadrados Ordinários (OLS).}
+
+Então, o objetivo nessa questão é observar uma relação entre X, número de requisições que exigem requisição adicional, e T, temperatura da CPU, definidos nas questões anteriores.
+Os parâmetros observados nas questões anteriores que nortearão o estudo são:
+
+\begin{itemize}
+    \item \textbf{Matrícula de referência:} $M = 578412$;
+
+    \item \textbf{Número de requisições por lote:} $n = 50$;
+
+    \item \textbf{Probabilidade de processamento adicional:} 
+    $p = 0.05 + \frac{M \bmod 100}{200} = 0.11$;
+
+    \item \textbf{Valor esperado de X:} 
+    $\mu_X = n \times p = 5.5$;
+
+    \item \textbf{Desvio padrão de X:} 
+    $\sigma_X = \sqrt{np(1-p)} = 2.212465$;
+
+    \item \textbf{Temperatura média da CPU:} 
+    $\mu_T = 62\,^\circ\mathrm{C}$;
+
+    \item \textbf{Desvio padrão da temperatura da CPU:} 
+    $\sigma_T = 3.5\,^\circ\mathrm{C}$.
+\end{itemize}
+
+\subsection{Geração da amostra de observações emparelhadas}
+
+\subsubsection{Hipótese inicial}
+Primeiro, houve um desafio. Os parâmetros definidos nas questões anteriores eram independentes. Então, para fins desse exercício, foi feita uma hipótese adicional de que o coeficiente
+de correlação linear de Pearson populacional ($\rho$) que determina a relação teórica entre X e T, por meio da fórmula da correlação:
+
+\[
+\rho_{X,T} = \frac{\operatorname{Cov}(X,T)}
+{\sigma_X \sigma_T}
+\]
+
+é igual a 0,7 em condições normais. Essa hipótese norteará a geração de amostras X e T correlatas, mas com um certo erro que mantém as formas iniciais.
+
+\subsubsection{Cálculo das amostras de X}
+Primeiro, então, foram geradas 100 amostras de X, independentes, de acordo com a distribuição feita na questão 1: código \ref{lst:amostrasX}.
+
+\begin{listing}[H]
+\inputminted[
+    firstline=22,
+    lastline=25,
+    linenos,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\footnotesize,
+]{r}{../codigos/Homework_2/Q_4.R}
+\caption{Código de geração das amostras de X.}
+\label{lst:amostrasX}
+\end{listing}
+
+\subsubsection{Fórmula da distribuição da temperatura}
+Após isso, foi necessário gerar amostras de T, tais que tenham relação com X, mas mantenham a sua forma original definida na questão 3.
+ Matematicamente, precisamos achar os seguintes parâmetros derivados de uma relação linear:
+\[
+T = \beta_0 + \beta_1X + \varepsilon
+\]
+
+Para achar o $\beta_0$, assumindo que o erro tem média zero, podemos aplicar a esperança a ambos os lados:
+\begin{align*}
+T &= \beta_0 + \beta_1X + \varepsilon \\
+E[T] &= E[\beta_0] + \beta_1E[X] + E[\varepsilon] \\
+\mu_T &= \beta_0 + \beta_1\mu_X  + 0\\
+\beta_0 &= \mu_T - \beta_1\mu_X
+\end{align*}
+
+Substituindo na fórmula inicial:
+
+\begin{align*}
+T &= (\mu_T-\beta_1\mu_X)+\beta_1X+\varepsilon \\
+T &= \mu_T+\beta_1(X-\mu_X)+\varepsilon
+\end{align*}
+
+Já são conhecidas a média de T, $\mu_T$, e a média de X, $\mu_X$. É necessário, então, encontrar beta 1 e o erro.
+
+\subsubsection{Encontrando beta 1}
+Para encontrar beta 1, parte-se da covariância:
+
+\begin{align*}
+\operatorname{Cov}(X,T) 
+    &= \operatorname{Cov}(X,\beta_0 + \beta_1X + \varepsilon) \\
+    &= \beta_0\operatorname{Cov}(X,1) + \beta_1\operatorname{Cov}(X,X) + \varepsilon\operatorname{Cov}(X,1) \\
+    &= 0 + \beta_1\operatorname{var}(X) + 0 \\
+    &= \beta_1 \sigma_X^2 \\
+\end{align*}
+
+Retomando a hipótese definida no início da dedução, para o coeficiente de Pearson teórico:
+\begin{align*}
+\rho_{X,T} * \sigma_X * \sigma_T 
+    &= \operatorname{Cov}(X,T) \\
+    &= \beta_1 * \sigma_X^2
+\end{align*}
+
+Logo, para encontrar B1:
+\[
+\beta_1 = \frac{\rho_{X,T} * \sigma_T}{\sigma_X}
+\]
+
+\subsubsection{Encontrando o erro}
+Por último, é necessário encontrar o erro, que representa a componente aleatória responsável
+pela parcela restante da variabilidade original de $T$.
+Considera-se que o erro segue uma distribuição normal com média
+zero e variância $\sigma_\varepsilon^2$.
+
+A prova foi feita por meio da transformação de Box-Muller.
+Inicialmente, são geradas duas variáveis aleatórias uniformes
+independentes:
+
+\[
+U_1,U_2 \sim \operatorname{Unif}(0,1)
+\]
+
+A partir da transformação de Box-Muller, obtém-se
+$Z \sim N(0,1)$. Para gerar o erro com média zero e variância
+$\sigma_\varepsilon^2$, utiliza-se:
+
+\[
+\varepsilon = \sigma_\varepsilon Z
+\]
+
+Note que podemos achar a variância do erro sabendo agora o beta 1 e partindo do modelo previamente estabelecido, pois esperamos
+uma distribuição da temperatura com desvio padrão, conforme feito na questão 3:
+\begin{align*}
+T &= \mu_T + \beta_1(X-\mu_X) + \varepsilon \\
+\operatorname{Var}(T) &= \operatorname{Var}(\mu_T+\beta_1(X-\mu_X)+\varepsilon) \\
+\sigma_T^2 &= \beta_1^2\sigma_X^2+\sigma_\varepsilon^2 \\
+\sigma_\varepsilon &= \sqrt{\sigma_T^2-\beta_1^2\sigma_X^2} \\ 
+                   &= \sqrt{\sigma_T^2-(\frac{\rho_{X,T} * \sigma_T}{\sigma_X})^2\sigma_X^2} \\
+                   &= \sigma_T\sqrt{1-\rho^2}
+\end{align*}
+
+
+Substituindo o desvio padrão do erro obtido anteriormente:
+
+\[
+\boxed{\varepsilon = \sigma_T\sqrt{1-\rho^2}\,Z}
+\]
+
+Portanto, pela transformação linear da normal padrão:
+
+\[
+\varepsilon \sim N(0,\sigma_\varepsilon^2)
+\]
+
+Por fim, voltando à fórmula da distribuição da temperatura:
+
+\[
+T = \mu_T+\beta_1(X-\mu_X)+\varepsilon
+\]
+
+em que $\mu_T$ representa a média, $\beta_1(X-\mu_X)$, a parte dependente de X, e $\varepsilon$ representa a componente aleatória responsável
+pela parcela restante da variabilidade original de $T$.
+
+\subsubsection{Encontrando as amostras de T}
+Agora temos todos os componentes para calcular as cem amostras aleatórias correlacionadas de X e T. Em termos de código, foi feito conforme o código \ref{lst:calculo100}.
+
+\begin{listing}[H]
+\inputminted[
+    firstline=27,
+    lastline=38,
+    linenos,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\footnotesize,
+]{r}{../codigos/Homework_2/Q_4.R}
+\caption{Código de geração das amostras de X.}
+\label{lst:calculo100}
+\end{listing}
+
+Então, por fim, ambas as amostras de X e de T foram emparelhadas.
+
+Foram gerados 100 pares de observações de X e T a partir da hipótese de correlação populacional de 0,7.
+
+\subsection{Gráfico de dispersão e correlação de Pearson}
+
+Passada a etapa de construção dos dados, é necessário agora analisá-los.
+
+Foi, então, construído um gráfico de dispersão de T em função de X para verificar a dependência
+linear entre as distribuições. Esse gráfico está na figura \ref{fig:regresao}.
+
+Também foi calculado o coeficiente de Pearson amostral. Vale ressaltar uma diferença. No item 1, definimos
+uma métrica, o coeficiente de Pearson populacional teórico que norteou a construção da distribuição de T. Basicamente,
+ele é uma medida estatística entre -1 e 1 que indica a força e a direção de uma relação linear entre duas variáveis numéricas contínuas.
+
+Quanto mais perto de 1, há uma correlação linear positiva; quando próximo de -1, há uma correlação linear negativa;
+e, quando próximo de 0, há uma ausência de correlação linear.
+
+A diferença é que, enquanto o coeficiente populacional definido no item 1 é um parâmetro teórico, o coeficiente amostral nesse item
+é calculado conforme a geração das amostras aleatórias, seguindo o código \ref{lst:correlacao}.
+
+\begin{listing}[H]
+\inputminted[
+    firstline=44,
+    lastline=44,
+    linenos,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\footnotesize,
+]{r}{../codigos/Homework_2/Q_4.R}
+\caption{Código de geração das amostras de X.}
+\label{lst:correlacao}
+\end{listing}
+
+O resultado, 0.6307, representa uma forte correlação linear positiva e é muito próximo do teórico estipulado, porém não igual,
+em decorrência do erro amostral. Em conjunto com o gráfico de dispersão, podemos concluir que a hipótese feita no item 1 funcionou
+e as distribuições x e y estão correlatas.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{assets/regreção_linear.pdf}
+    \caption{Gráfico usado para a visualização da dispersão entre as amostras X e T. 
+    Em vermelho, está a regressão linear para visualizar a tendência pedida no item 3.
+    T\_hat é a fórmula do OLS, R2 é o coeficiente de determinação, r = coeficiente de Pearson, e n é o número de amostras.}
+    \label{fig:regresao}
+\end{figure}
+
+O coeficiente de Pearson amostral obtido foi de 0,6307, indicando uma correlação linear positiva.
+
+\subsection{Ajuste da regressão linear simples por OLS}
+
+Feita a análise da tendência, é necessário agora prever novas amostras.
+Para isso, foi ajustado um modelo de regressão linear, que se baseia em procurar os coeficientes 
+$\beta_0$ e $ \beta_1$ de uma função linear de T em função de X. Matematicamente, precisamos achar:
+
+\[
+\hat{T} = \hat{\beta_0} + \hat{\beta_1}X
+\]
+
+O que será feito pelo método dos mínimos quadrados ordinários, que consiste em diminuir ao máximo a diferença
+quadrática entre os valores reais $t_i$ e medidos $\hat{t}_i$. Ou seja:
+
+\[
+\min_{}
+\sum_{i=1}^{n}
+\left[t_i-(\hat{t}_i)\right]^2
+=
+\min_{\hat{\beta}_0,\hat{\beta}_1}
+\sum_{i=1}^{n}
+\left[t_i-(\hat{\beta}_0+\hat{\beta}_1x_i)\right]^2
+\]
+
+Matematicamente, os parâmetros $\beta_0$ e $\beta_1$ são encontrados da seguinte forma:
+
+\[
+\hat{\beta}_1=
+\frac{\sum_{i=1}^{n}(x_i-\bar{x})(t_i-\bar{t})}
+{\sum_{i=1}^{n}(x_i-\bar{x})^2}
+\]
+
+\[
+\hat{\beta}_0=\bar{t}-\hat{\beta}_1\bar{x}
+\]
+
+
+Em termos de código, foi feito usando a função lm do R, de acordo com o código \ref{lst:RL}.
+
+\begin{listing}[H]
+\inputminted[
+    firstline=53,
+    lastline=57,
+    linenos,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\footnotesize,
+]{r}{../codigos/Homework_2/Q_4.R}
+\caption{Código de geração da regressão linear}
+\label{lst:RL}
+\end{listing}
+
+resultando nos parâmetros:
+\begin{enumerate}
+    \item $\beta_0 = 56.6650$
+    \item $\beta_1 = 0.9700 $
+\end{enumerate}
+e, então, foi ajustada a reta em vermelho no gráfico \ref{fig:regresao}.
+
+A regressão linear resultou nos coeficientes $\beta_0 = 56.6650$ e $\beta_1 = 0.9700$.
+
+\subsection{Qualidade do ajuste e limitações do modelo}
+
+Feita a regressão linear, nessa etapa, é necessário analisar as qualidades e limitações desse modelo. Para
+tanto, foram utilizadas 3 métricas: o coeficiente de determinação (R²), o erro padrão residual (RSE) e um gráfico de dispersão do erro.
+
+O primeiro parâmetro, R², indica qual proporção da variabilidade observada em \(T\) é explicada pelo modelo linear. Basicamente, irá
+comparar o modelo com um modelo de médias, e retornará um valor abaixo de 1. Quanto mais próximo de 1, 
+o modelo explica boa parte da variação dos dados, com pontos mais próximos da reta ajustada; quanto mais próximo de 0, o modelo explica pouco os dados,
+sendo tão bom quanto escolher somente os valores médios. Matematicamente é expresso por: 
+
+\[
+R^2=1-
+\frac{\sum_{i=1}^{n}(t_i-\hat{t}_i)^2}
+{\sum_{i=1}^{n}(t_i-\bar{t})^2}
+\]
+
+O segundo parâmetro, RSE, é interpretado como o desvio padrão médio dos desvios. Serve para verificar o quão distantes as observações estão
+do modelo estimado. Matematicamente:
+
+\[
+RSE=\sqrt{\frac{\sum_{i=1}^{n}e_i^2}{n-2}}
+\]
+
+O terceiro parâmetro é o gráfico da figura \ref{fig:erros}, que ressalta visualmente os resíduos para cada amostra de acordo com sua temperatura.
+Para esse gráfico, a ideia é visualizar se houve algum padrão não capturado pelo modelo, o que se apresentaria em uma função não linear.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{assets/erros.pdf}
+    \caption{Gráfico com os erros residuais para cada amostra em função de sua temperatura, de acordo com a regressão linear feita.}
+    \label{fig:erros}
+\end{figure}
+
+Como resultado desses três parâmetros, foram obtidos os resultados da tabela \ref{tab:validacao_regressao}.
+
+\begin{center}
+\captionof{table}{Parâmetros de avaliação da regressão linear}
+\label{tab:validacao_regressao}
+
+\renewcommand{\arraystretch}{1.4}
+
+\begin{tabular}{ccp{0.60\textwidth}}
+    \toprule
+    \textbf{Parâmetro} & \textbf{Valor} & \textbf{Interpretação} \\
+    \midrule
+
+    $R^2$ & 0,3978 &
+    Coeficiente de determinação moderado, quadrado 
+    do coeficiente de Pearson amostral como esperado. \\
+
+    RSE & 2,7173 &
+    Desvio padrão residual condizente com a dispersão
+    dos resíduos observada no gráfico. \\
+
+    Gráfico de resíduos & Sem padrão &
+    A ausência de um padrão aparente nos resíduos
+    é condizente com a hipótese de um erro aleatório. \\
+
+    \bottomrule
+\end{tabular}
+\end{center}
+
+Por fim, conclui-se que há uma boa aproximação do modelo linear para explicar a relação entre T e X, mas com um ruído aleatório proveniente do erro.
+
 
 \section*{CONCLUSÃO}\label{sec:conclusao}
 \addcontentsline{toc}{section}{CONCLUSÃO}
@@ -294,39 +834,43 @@ Essa pequena discrepância é esperada e decorre da variabilidade amostral inere
         \toprule
         \textbf{Membro} & \textbf{Questão} & \textbf{Script em R} \\
         \midrule
-        Davi S. T. Magalhães & 1 e 4 & \texttt{Q\_1.R} e \texttt{Q\_4.R} \\
-        Giovanni G. R. Milan & 3     & \texttt{Q\_3.R} \\
-        Gustavo O. Seabra    & 2 e 4 & \texttt{Q\_2.R} e \texttt{Q\_4.R} \\
+        Davi S. T. Magalhães & 1 e (4 código) & Q\_1.R e Q\_4.R \\
+        Giovanni G. R. Milan & 3 & Q\_3.R \\
+        Gustavo O. Seabra & 2 e (4 escrita) & Q\_2.R \\
         \bottomrule
     \end{tabular}
 \end{table}
 
 \subsection{Script da Questão 1 (\texttt{Q\_1.R})}
 
-\begin{lstlisting}
-# HOMEWORK 2 - QUESTAO 1 (Matricula M = 578412)
-library(ggplot2)
+\subsection{Script questões 2 (Q\_2.R)}
+\inputminted[
+    linenos,
+    breaklines,
+    breakanywhere,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\scriptsize,
+]{r}{../codigos/Homework_2/Q_2.R}
 
-M <- 578412
-n <- 50
-p <- 0.05 + (M %% 100) / 200
-suporte_X <- 0:n
+% \subsection{Script questões 3 (Q\_3.R)}
+% \inputminted[
+%     linenos,
+%     breaklines,
+%     breakanywhere,
+%     frame=lines,
+%     framesep=2mm,
+%     fontsize=\scriptsize,
+% ]{r}{../codigos/Homework_2/Q_3.R}
 
-pmf_X <- dbinom(x = suporte_X, size = n, prob = p)
-cdf_X <- pbinom(q = suporte_X, size = n, prob = p)
-
-esperanca_X <- n * p
-variancia_X <- n * p * (1 - p)
-desvio_padrao_X <- sqrt(variancia_X)
-
-prob_a <- pbinom(q = 19, size = n, prob = p, lower.tail = FALSE)
-prob_b <- sum(dbinom(x = 31:42, size = n, prob = p))
-prob_c <- dbinom(x = 31, size = n, prob = p)
-
-set.seed(578412)
-amostra_bernoulli <- rbinom(n = n, size = 1, prob = p)
-k_observado <- sum(amostra_bernoulli)
-p_hat_mle <- mean(amostra_bernoulli)
-\end{lstlisting}
+\subsection{Script questões 4 (Q\_4.R)}
+\inputminted[
+    linenos,
+    breaklines,
+    breakanywhere,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\scriptsize,
+]{r}{../codigos/Homework_2/Q_4.R}
 
 \end{document}
