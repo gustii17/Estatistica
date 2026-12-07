@@ -24,7 +24,7 @@ n_pares <- 100
 # Geração de X ~ Binomial(50, 0.11) conforme Questão 1
 X_obs <- rbinom(n = n_pares, size = n_lote, prob = p_req)
 
-rho_alvo <- 0.70
+rho_alvo <- 0.75
 beta_1_teorico <- rho_alvo * (sd_T / sd_X)
 sd_erro <- sd_T * sqrt(1 - rho_alvo^2)
 
@@ -41,7 +41,7 @@ dados_q4 <- data.frame(X = X_obs, T_cpu = T_obs)
 
 # ITEM 2: GRÁFICO DE DISPERSÃO E CORRELAÇÃO LINEAR DE PEARSON
 
-cor_pearson <- cor(dados_q4$X, dados_q4$T_cpu, method = "pearson") # r = 0.6307
+cor_pearson <- cor(dados_q4$X, dados_q4$T_cpu, method = "pearson") # r = 0.6919
 teste_cor   <- cor.test(dados_q4$X, dados_q4$T_cpu)
 
 cat("--- QUESTÃO 4: ANÁLISE DE CORRELAÇÃO ---\n")

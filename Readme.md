@@ -8,7 +8,7 @@ Repositório dos trabalhos práticos, scripts em R e relatórios técnicos desen
 
 O **Homework 2** concentra a modelagem probabilística (discreta e contínua), inferência paramétrica e análise bivariada aplicadas ao monitoramento operacional de um servidor web, utilizando simulação estocástica reproduzível em R (`set.seed(578412)`, derivada da matrícula de referência `M = 578412`).
 
-* 📄 **Relatório completo (35 páginas, padrão ABNT):** [`Docs_Hw_2/hw2-report.pdf`](Docs_Hw_2/hw2-report.pdf)
+* 📄 **Relatório completo (41 páginas, padrão ABNT):** [`Docs_Hw_2/hw2-report.pdf`](Docs_Hw_2/hw2-report.pdf)
 * 📋 **Enunciado oficial:** [`Docs_Hw_2/TI0111_HW2_assignment.pdf`](Docs_Hw_2/TI0111_HW2_assignment.pdf)
 * 💻 **Código-fonte em R:** [`codigos/Homework_2/`](codigos/Homework_2/)
 
@@ -19,7 +19,7 @@ O **Homework 2** concentra a modelagem probabilística (discreta e contínua), i
 | **Q1** | Modelagem discreta de requisições (`X ~ Binomial(50; 0,11)`), PMF/CDF, momentos e Máxima Verossimilhança (MLE) | `E[X] = 5,5`, `DP(X) ≈ 2,2125`, `p̂_MLE = 0,12` (`n = 50` ensaios Bernoulli) | [`q_1.R`](codigos/Homework_2/q_1.R) |
 | **Q2** | Alertas críticos diários (`N = 5.500.000`), comparação Binomial exata vs. aproximação de Poisson e simulação de 10.000 dias | Aproximação `Poisson(λ = 2,2125)` aderente à distribuição Binomial exata | [`Q_2.R`](codigos/Homework_2/Q_2.R) |
 | **Q3** | Simulação da temperatura da CPU `T ~ N(62; 3,5²)` (`n_T = 550`) via Transformação de Box-Muller vs. `rnorm()` | Temperatura crítica `T_crit = 62,2900 °C` e histogramas sobrepostos à PDF | [`q3.R`](codigos/Homework_2/q3.R) |
-| **Q4** | Amostra emparelhada (`n = 100`, correlação alvo `ρ = 0,70`), correlação de Pearson, Regressão Linear Simples (OLS) e análise de resíduos | `r = 0,6307`, `T̂ = 56,6650 + 0,9700X`, `R² = 0,3978`, `RSE = 2,7173 °C` e diagnóstico homocedástico | [`q_4.R`](codigos/Homework_2/q_4.R) |
+| **Q4** | Amostra emparelhada (`n = 100`, correlação alvo `ρ = 0,75`), correlação de Pearson, Regressão Linear Simples (OLS) e análise de resíduos | `r = 0,6919`, `T̂ = 56,1742 + 1,0592X`, `R² = 0,4787`, `RSE = 2,5167 °C` e diagnóstico homocedástico | [`q_4.R`](codigos/Homework_2/q_4.R) |
 
 > Todos os códigos-fonte completos da entrega estão integrados automaticamente ao Apêndice A de [`hw2-report.tex`](Docs_Hw_2/hw2-report.tex) via `minted`, com referências bibliográficas alinhadas ao material da disciplina em [`refs.bib`](Docs_Hw_2/refs.bib).
 
@@ -46,10 +46,10 @@ A pasta [`codigos/exemplos/`](codigos/exemplos/) reúne scripts de apoio e prát
 ```text
 Estatistica/
 ├── Docs_Hw_2/                      # Relatório do Homework 2 (destaque atual)
-│   ├── assets/                     # Gráficos vetoriais (.pdf) e brasão UFC
+│   ├── assets/                     # Gráficos (.pdf/.jpeg) e brasão UFC
 │   ├── frontpage.tex               # Capa padronizada do HW2
 │   ├── hw2-report.tex              # Código-fonte LaTeX do relatório HW2
-│   ├── hw2-report.pdf              # Relatório compilado (35 páginas)
+│   ├── hw2-report.pdf              # Relatório compilado (41 páginas)
 │   ├── refs.bib                    # Referências ABNT (livros, enunciado e slides L10–L23)
 │   └── TI0111_HW2_assignment.pdf   # Enunciado do Homework 2
 ├── codigos/

@@ -9,7 +9,10 @@
 \usepackage{booktabs} 
 \usepackage{siunitx} 
 \usepackage{minted}
+\renewcommand{\listingscaption}{Código}
+\renewcommand{\listoflistingscaption}{Lista de Códigos}
 \usepackage{listings}
+\renewcommand{\lstlistingname}{Código}
 \usepackage{graphicx} 
 \usepackage{caption}
 \usepackage{multirow} 
@@ -48,6 +51,7 @@
 \crefname{section}{seção}{seções}
 \crefname{chapter}{capítulo}{capítulos}
 \crefname{listing}{código}{códigos}
+\Crefname{listing}{Código}{Códigos}
 \crefname{appendix}{apêndice}{apêndices}
 \crefname{enumi}{item}{itens}
 
@@ -126,7 +130,22 @@ O suporte de $X$ é o conjunto discreto $S_X = \{0, 1, 2, \dots, 50\}$ \cite{l10
     \label{eq:pmf_q1}
 \end{equation}
 
-No ambiente R, os valores da PMF e da Função de Distribuição Acumulada (CDF), $F_X(x) = P(X \leq x)$ \cite{l10_discrete_pmf}, foram computados pelas funções \texttt{dbinom()} e \texttt{pbinom()} \cite{kerns2010}. A soma de todas as probabilidades sobre o suporte $S_X$ resultou exatamente em $1$, validando a consistência numérica da distribuição \cite{l10_discrete_pmf}. A \Cref{tab:pmf_cdf_q1} apresenta os valores teóricos calculados para os primeiros valores do suporte ($k = 0$ a $10$).
+No ambiente R, os valores da PMF e da Função de Distribuição Acumulada (CDF), $F_X(x) = P(X \leq x)$ \cite{l10_discrete_pmf}, foram computados pelas funções \texttt{dbinom()} e \texttt{pbinom()} \cite{kerns2010}, conforme o \cref{lst:pmf_cdf_q1}. A soma de todas as probabilidades sobre o suporte $S_X$ resultou exatamente em $1$, validando a consistência numérica da distribuição \cite{l10_discrete_pmf}. A \Cref{tab:pmf_cdf_q1} apresenta os valores teóricos calculados para os primeiros valores do suporte ($k = 0$ a $10$).
+
+\begin{listing}[H]
+\inputminted[
+    firstline=10,
+    lastline=35,
+    linenos,
+    breaklines,
+    breakanywhere,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\footnotesize,
+]{r}{../codigos/Homework_2/q_1.R}
+\caption{Trecho do script em R para definição dos parâmetros e cálculo da PMF e da CDF na Questão 1.}
+\label{lst:pmf_cdf_q1}
+\end{listing}
 
 \begin{table}[H]
     \centering
@@ -153,7 +172,36 @@ No ambiente R, os valores da PMF e da Função de Distribuição Acumulada (CDF)
 
 \subsection{Representação gráfica da PMF e da CDF}
 
-Para ilustrar o comportamento discreto da variável aleatória $X$, construíram-se os gráficos da PMF e da CDF em R utilizando o pacote \texttt{ggplot2}. Conforme boas práticas de visualização para variáveis discretas, a PMF é representada por hastes verticais e pontos (\texttt{geom\_segment} e \texttt{geom\_point}), evidenciando probabilidades pontuais não nulas apenas nos inteiros do suporte, enquanto a CDF é representada por uma função escada contínua à direita (\texttt{geom\_step}), demonstrando os saltos acumulados em cada valor de $k$.
+Para ilustrar o comportamento discreto da variável aleatória $X$, construíram-se os gráficos da PMF e da CDF em R utilizando o pacote \texttt{ggplot2}, conforme o \cref{lst:graficos_q1}. Conforme boas práticas de visualização para variáveis discretas, a PMF é representada por hastes verticais e pontos (\texttt{geom\_segment} e \texttt{geom\_point}), evidenciando probabilidades pontuais não nulas apenas nos inteiros do suporte, enquanto a CDF é representada por uma função escada contínua à direita (\texttt{geom\_step}), demonstrando os saltos acumulados em cada valor de $k$, conforme apresentado nas \cref{fig:pmf_q1,fig:cdf_q1}.
+
+\begin{listing}[H]
+\inputminted[
+    firstline=41,
+    lastline=66,
+    linenos,
+    breaklines,
+    breakanywhere,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\footnotesize,
+]{r}{../codigos/Homework_2/q_1.R}
+\caption{Trecho do script em R para geração dos gráficos da PMF e da CDF da distribuição Binomial.}
+\label{lst:graficos_q1}
+\end{listing}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{assets/pmf_q1.pdf}
+    \caption{Função de Massa de Probabilidade (PMF) da distribuição $\text{Binomial}(50;\, 0,11)$.}
+    \label{fig:pmf_q1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{assets/cdf_q1.pdf}
+    \caption{Função de Distribuição Acumulada (CDF) da distribuição $\text{Binomial}(50;\, 0,11)$.}
+    \label{fig:cdf_q1}
+\end{figure}
 
 Observa-se pela distribuição que $X$ apresenta leve assimetria positiva (à direita), concentrando a maior parte da massa de probabilidade entre $k = 3$ e $k = 8$ requisições, com moda em $k = 5$ ($P(X = 5) \approx 0,1794$). Na função acumulada, verifica-se que a probabilidade ultrapassa $95\%$ já em $k = 9$ ($F_X(9) \approx 0,9527$), tornando ocorrências superiores a $15$ requisições extremamente raras no regime normal de operação.
 
@@ -166,11 +214,41 @@ Para uma variável aleatória $X \sim \text{Binomial}(n, p)$, as expressões ana
     \text{DP}(X) &= \sqrt{\text{Var}(X)} = \sqrt{4,895} \approx 2,212465. \label{eq:dp_q1}
 \end{align}
 
-Os cálculos executados diretamente em R reproduziram exatamente os valores analíticos ($E[X] = 5,5$, $\text{Var}(X) = 4,895$ e $\text{DP}(X) \approx 2,212465$). Em termos operacionais, espera-se uma média de $5,5$ requisições por lote de $50$ que necessitem de processamento adicional, com uma dispersão típica de aproximadamente $2,21$ requisições em torno dessa média.
+Os cálculos executados diretamente em R, conforme o \cref{lst:momentos_q1}, reproduziram exatamente os valores analíticos ($E[X] = 5,5$, $\text{Var}(X) = 4,895$ e $\text{DP}(X) \approx 2,212465$). Em termos operacionais, espera-se uma média de $5,5$ requisições por lote de $50$ que necessitem de processamento adicional, com uma dispersão típica de aproximadamente $2,21$ requisições em torno dessa média.
+
+\begin{listing}[H]
+\inputminted[
+    firstline=70,
+    lastline=77,
+    linenos,
+    breaklines,
+    breakanywhere,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\footnotesize,
+]{r}{../codigos/Homework_2/q_1.R}
+\caption{Trecho do script em R para cálculo da esperança, variância e desvio padrão de $X$.}
+\label{lst:momentos_q1}
+\end{listing}
 
 \subsection{Cálculo das probabilidades}
 
-A seguir, determinam-se as probabilidades solicitadas de forma analítica a partir da \Cref{eq:pmf_q1} e comparam-se os resultados com os valores obtidos computacionalmente em R, sintetizados na \Cref{tab:probs_q1}.
+A seguir, determinam-se as probabilidades solicitadas de forma analítica a partir da \Cref{eq:pmf_q1} e avaliam-se os valores computacionalmente em R conforme o \cref{lst:probs_q1}, com resultados sintetizados na \Cref{tab:probs_q1}.
+
+\begin{listing}[H]
+\inputminted[
+    firstline=81,
+    lastline=93,
+    linenos,
+    breaklines,
+    breakanywhere,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\footnotesize,
+]{r}{../codigos/Homework_2/q_1.R}
+\caption{Trecho do script em R para cálculo das probabilidades específicas da Questão 1.}
+\label{lst:probs_q1}
+\end{listing}
 
 \subsubsection{\texorpdfstring{$P(X \geq 20)$}{P(X >= 20)}}
 
@@ -256,11 +334,26 @@ garantindo que $\hat{p}_{\text{MLE}} = k / n$ (a proporção amostral de sucesso
 
 \subsubsection{Simulação da amostra e estimação do parâmetro}
 
-No ambiente R, fixou-se a semente aleatória em \texttt{set.seed(578412)} e gerou-se uma amostra de $n = 50$ realizações independentes de $\text{Bernoulli}(0,11)$ por meio da função \texttt{rbinom(n = 50, size = 1, prob = 0.11)}. Na amostra simulada, registraram-se $k = 6$ requisições com processamento adicional. Aplicando o estimador derivado na \Cref{eq:mle_q1}, obteve-se a estimativa de máxima verossimilhança:
+No ambiente R, fixou-se a semente aleatória em \texttt{set.seed(578412)} e gerou-se uma amostra de $n = 50$ realizações independentes de $\text{Bernoulli}(0,11)$ por meio da função \texttt{rbinom(n = 50, size = 1, prob = 0.11)}, conforme o \cref{lst:mle_q1}. Na amostra simulada, registraram-se $k = 6$ requisições com processamento adicional. Aplicando o estimador derivado na \Cref{eq:mle_q1}, obteve-se a estimativa de máxima verossimilhança:
 \begin{equation}
     \hat{p}_{\text{MLE}} = \frac{6}{50} = 0,12.
     \label{eq:pmle_sim_q1}
 \end{equation}
+
+\begin{listing}[H]
+\inputminted[
+    firstline=98,
+    lastline=108,
+    linenos,
+    breaklines,
+    breakanywhere,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\footnotesize,
+]{r}{../codigos/Homework_2/q_1.R}
+\caption{Trecho do script em R para simulação da amostra Bernoulli e cálculo da estimativa MLE.}
+\label{lst:mle_q1}
+\end{listing}
 
 \subsubsection{Comparação entre o estimador e o valor teórico}
 
@@ -274,14 +367,19 @@ Essa pequena discrepância é esperada e decorre da variabilidade amostral inere
 \section{QUESTÃO 2: Modelagem dos alertas críticos}
 \label{sec:questao2}
 
+O servidor web também registra alertas críticos associados às requisições recebidas, demandando um estudo acerca do comportamento diário desses alertas ($Y$) \cite{hw2_assignment}. Para tanto, adotam-se os parâmetros de entrada derivados na \Cref{sec:questao1}:
+
+\begin{itemize}
+    \item \textbf{Variável aleatória base:} $X \sim \text{Binomial}(50;\, 0,11)$, definida na \Cref{sec:questao1};
+    \item \textbf{Parâmetro $m$:} $m = E[X] = 5,5$, utilizado para determinar o volume diário de requisições $N$;
+    \item \textbf{Parâmetro $c$:} $c = \text{DP}(X) = 2,212465$, ocorrência média de alertas críticos em um dia.
+\end{itemize}
+
 \subsection{Determinação dos parâmetros e aproximação de Poisson}
 
-Na \Cref{sec:questao2}, o servidor web registra alertas críticos associados às requisições recebidas, demandando um estudo acerca do comportamento desses alertas \cite{hw2_assignment}. Para tanto, adotam-se os parâmetros iniciais derivados na \Cref{sec:questao1}:
+A partir dos valores herdados da \Cref{sec:questao1}, determinam-se os parâmetros diários do problema e define-se a variável aleatória $Y$:
 
 \begin{enumerate}
-    \item A variável aleatória $X$ definida na \Cref{sec:questao1};
-    \item $m = E[X] = 5,5$, utilizado para calcular $N$;
-    \item $c = \text{DP}(X) = 2,212465$, ocorrência média de alertas críticos em um dia;
     \item $N = \operatorname{round}(m \times 10^6) = 5.500.000$, número de requisições por dia;
     \item $p_{\text{alerta}} = \frac{c}{N} = 4,022664 \times 10^{-7}$, probabilidade de uma requisição gerar um alerta;
     \item $Y$, número de alertas críticos gerados por dia.
@@ -466,14 +564,29 @@ Esse cálculo foi, então, comparado à probabilidade teórica de Poisson por me
 É possível notar, pelo gráfico, um maior número de ocorrências próximo a 2, o que está de acordo com a esperança calculada. Assim, o gráfico comprova a comparação anterior: a aproximação de Poisson é muito parecida com a amostragem binomial, com a diferença de um erro bem pequeno, provavelmente o que causa a variância pouco diferente.
 Isso confirma que, para a quantidade de alertas críticos em um dia, seria possível a utilização da aproximação pela distribuição de Poisson.
 
-
-A simulação de $10.000$ dias apresentou resultados próximos aos da distribuição de Poisson.
-
 % --- QUESTÃO 3 ---
 \section{QUESTÃO 3: Modelagem da temperatura da CPU}
 \label{sec:questao3}
 
 Esta seção aborda a modelagem estocástica contínua da temperatura de operação da CPU de um servidor sob condições normais de funcionamento. A temperatura $T$ (em graus Celsius) é descrita por uma variável aleatória contínua com distribuição Normal de média $\mu = 62^\circ\text{C}$ e desvio padrão $\sigma = 3,5^\circ\text{C}$, denotada por $T \sim \mathcal{N}(62; 3,5^2)$ \cite{l14_continuous_norm}. O objetivo desta etapa consiste em implementar e validar o algoritmo de geração de variáveis aleatórias gaussianas via Transformação de Box-Muller \cite{hw2_assignment}, comparar suas propriedades estatísticas com o gerador pseudoaleatório nativo do R (\texttt{rnorm}) e avaliar o comportamento do risco de sobreaquecimento a partir da temperatura crítica $T_{\text{crit}}$.
+
+Os parâmetros obtidos na \Cref{sec:questao1} e as especificações do modelo térmico \cite{hw2_assignment} que norteiam o estudo são:
+
+\begin{itemize}
+    \item \textbf{Matrícula de referência:} $M = 578412$ (semente aleatória \texttt{set.seed(578412)});
+
+    \item \textbf{Número de requisições por lote:} $n = 50$;
+
+    \item \textbf{Probabilidade de processamento adicional:} $p = 0,05 + \frac{M \bmod 100}{200} = 0,11$;
+
+    \item \textbf{Valor esperado de $X$:} $m = E[X] = n \cdot p = 5,5$;
+
+    \item \textbf{Probabilidade de risco de sobreaquecimento:} $r = P(X \geq m) = P(X \geq 6) \approx 0,466987$ ($46,70\%$);
+
+    \item \textbf{Temperatura média da CPU:} $\mu = 62\,^\circ\mathrm{C}$;
+
+    \item \textbf{Desvio padrão da temperatura da CPU:} $\sigma = 3,5\,^\circ\mathrm{C}$.
+\end{itemize}
 
 \subsection{Transformação de Box-Muller e algoritmo de geração}
 
@@ -492,7 +605,22 @@ Para obter a variável de interesse $T \sim \mathcal{N}(\mu; \sigma^2)$, aplica-
 \end{equation}
 em que $Z$ representa o vetor contendo as realizações $Z_1$ e $Z_2$.
 
-No script \texttt{q3.R}, essa lógica foi implementada na função \texttt{box\_muller(n, mean, sd)}. Como cada par de uniformes $(U_1, U_2)$ produz duas realizações gaussianas, o algoritmo calcula $N_{\text{pares}} = \lceil n / 2 \rceil$, gera os vetores de uniformes via \texttt{runif()}, computa $Z_1$ e $Z_2$, concatena-os e trunca o vetor resultante no tamanho exato $n$ solicitado.
+No script \texttt{q3.R}, essa lógica foi implementada na função \texttt{box\_muller(n, mean, sd)}, apresentada no \cref{lst:box_muller_q3}. Como cada par de uniformes $(U_1, U_2)$ produz duas realizações gaussianas, o algoritmo calcula $N_{\text{pares}} = \lceil n / 2 \rceil$, gera os vetores de uniformes via \texttt{runif()}, computa $Z_1$ e $Z_2$, concatena-os e trunca o vetor resultante no tamanho exato $n$ solicitado.
+
+\begin{listing}[H]
+\inputminted[
+    firstline=21,
+    lastline=35,
+    linenos,
+    breaklines,
+    breakanywhere,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\footnotesize,
+]{r}{../codigos/Homework_2/q3.R}
+\caption{Implementação da Transformação de Box-Muller em R no script \texttt{q3.R}.}
+\label{lst:box_muller_q3}
+\end{listing}
 
 \subsection{Geração dos conjuntos de dados e parâmetros da simulação}
 
@@ -502,11 +630,41 @@ O tamanho da amostra para a simulação da temperatura é determinado pelo valor
     \label{eq:tamanho_amostra_nT}
 \end{equation}
 
-Para assegurar a reprodutibilidade dos experimentos estocásticos, fixou-se a semente aleatória com a maior matrícula do grupo (\texttt{set.seed(578412)}) uma única vez antes do início das gerações. Em seguida, foram produzidos dois conjuntos independentes de tamanho $n_T = 550$:
+Para assegurar a reprodutibilidade dos experimentos estocásticos, fixou-se a semente aleatória com a maior matrícula do grupo (\texttt{set.seed(578412)}) uma única vez antes do início das gerações, conforme o \cref{lst:params_sim_q3}. Em seguida, foram produzidos dois conjuntos independentes de tamanho $n_T = 550$ (\cref{lst:geracao_conjuntos_q3}):
 \begin{enumerate}
     \item \textbf{Conjunto 1 (Box-Muller):} Gerado pela função customizada \texttt{box\_muller(550, mean = 62, sd = 3.5)}.
     \item \textbf{Conjunto 2 (\texttt{rnorm} nativo):} Gerado pela função nativa do R \texttt{rnorm(550, mean = 62, sd = 3.5)}.
 \end{enumerate}
+
+\begin{listing}[H]
+\inputminted[
+    firstline=9,
+    lastline=15,
+    linenos,
+    breaklines,
+    breakanywhere,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\footnotesize,
+]{r}{../codigos/Homework_2/q3.R}
+\caption{Definição dos parâmetros da simulação e fixação da semente no script \texttt{q3.R}.}
+\label{lst:params_sim_q3}
+\end{listing}
+
+\begin{listing}[H]
+\inputminted[
+    firstline=40,
+    lastline=44,
+    linenos,
+    breaklines,
+    breakanywhere,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\footnotesize,
+]{r}{../codigos/Homework_2/q3.R}
+\caption{Geração sequencial dos dois conjuntos simulados de temperatura em R.}
+\label{lst:geracao_conjuntos_q3}
+\end{listing}
 
 \subsection{Temperatura crítica, estatísticas descritivas e comparativo probabilístico}
 
@@ -546,9 +704,41 @@ As probabilidades teóricas de referência para a variável contínua $T \sim \m
     \item \textbf{$P(T > T_{\text{crit}})$:} Por construção, $P(T > 62,2900^\circ\text{C}) = r \approx 0,466987 \quad (46,70\%)$.
 \end{itemize}
 
+A implementação computacional de $r$, de $T_{\text{crit}}$ e das probabilidades teóricas de referência é apresentada no \cref{lst:teoricas_q3}.
+
+\begin{listing}[H]
+\inputminted[
+    firstline=56,
+    lastline=65,
+    linenos,
+    breaklines,
+    breakanywhere,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\footnotesize,
+]{r}{../codigos/Homework_2/q3.R}
+\caption{Trecho do script em R para cálculo de $r$, $T_{\text{crit}}$ e probabilidades teóricas de referência.}
+\label{lst:teoricas_q3}
+\end{listing}
+
 \subsubsection{Análise comparativa entre os conjuntos de dados}
 
-A \Cref{tab:comparativo_q3} sintetiza as estatísticas descritivas e as probabilidades empíricas calculadas sobre os vetores simulados de $n_T = 550$ observações, confrontando-as com os valores teóricos de referência.
+A função \texttt{analisar\_dados()}, exibida no \cref{lst:analise_empirica_q3}, automatiza a extração das estatísticas descritivas e probabilidades empíricas para ambos os conjuntos simulados de $n_T = 550$ observações, confrontados com os valores teóricos na \Cref{tab:comparativo_q3}.
+
+\begin{listing}[H]
+\inputminted[
+    firstline=77,
+    lastline=101,
+    linenos,
+    breaklines,
+    breakanywhere,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\scriptsize,
+]{r}{../codigos/Homework_2/q3.R}
+\caption{Trecho do script em R para cálculo das estatísticas descritivas e probabilidades empíricas na Questão 3.}
+\label{lst:analise_empirica_q3}
+\end{listing}
 
 \begin{table}[H]
     \centering
@@ -574,17 +764,30 @@ A \Cref{tab:comparativo_q3} sintetiza as estatísticas descritivas e as probabil
 
 A análise dos resultados da \Cref{tab:comparativo_q3} confirma a precisão e a equivalência estatística da Transformação de Box-Muller em relação ao gerador nativo do R. A média amostral obtida por Box-Muller ($\bar{T} = 61,8462^\circ\text{C}$) apresentou um erro relativo de apenas $0,25\%$ em relação à média populacional $\mu = 62^\circ\text{C}$, enquanto o gerador \texttt{rnorm} registrou erro relativo de $0,18\%$ ($\bar{T} = 62,1102^\circ\text{C}$). O desvio padrão amostral em ambos os métodos manteve-se extremamente próximo do valor teórico ($\sigma = 3,5^\circ\text{C}$), registrando $s = 3,5394^\circ\text{C}$ e $s = 3,5068^\circ\text{C}$, respectivamente.
 
-No tocante às frequências relativas acumuladas, as proporções empíricas aderem de forma consistente aos valores teóricos calculados pela distribuição Normal. As pequenas flutuações observadas nas probabilidades empíricas — tais como $P(T > 68^\circ\text{C}) = 3,82\%$ no Conjunto 1 e $4,55\%$ no Conjunto 2 em comparação ao valor teórico de $4,32\%$ — constituem variações amostrais naturais esperadas para um tamanho finito de amostragem ($n_T = 550$). Pela Lei dos Grandes Números \cite{l18_point_est_mle, ross2020}, conforme $n_T \to \infty$, essas proporções empíricas convergem pontualmente para as probabilidades teóricas da curva gaussiana.
+No tocante às frequências relativas acumuladas, as proporções empíricas aderem de forma consistente aos valores teóricos calculados pela distribuição Normal. As pequenas flutuações observadas nas probabilidades empíricas, tais como $P(T > 68^\circ\text{C}) = 3,82\%$ no Conjunto 1 e $4,55\%$ no Conjunto 2 em comparação ao valor teórico de $4,32\%$, constituem variações amostrais naturais esperadas para um tamanho finito de amostragem ($n_T = 550$). Pela Lei dos Grandes Números \cite{l18_point_est_mle, ross2020}, conforme $n_T \to \infty$, essas proporções empíricas convergem pontualmente para as probabilidades teóricas da curva gaussiana.
 
 \subsection{Análise gráfica dos histogramas e curva de densidade teórica}
 
-Para avaliar visualmente o ajuste das distribuições simuladas à densidade populacional contínua, construíram-se os histogramas de densidade relativa para ambos os conjuntos de dados. A escala do eixo vertical foi padronizada em densidade probabilística (\texttt{prob = TRUE}), permitindo a sobreposição direta da Função de Densidade de Probabilidade (PDF) teórica $f(t)$ \cite{l14_continuous_norm}:
+Para avaliar visualmente o ajuste das distribuições simuladas à densidade populacional contínua, construíram-se os histogramas de densidade relativa para ambos os conjuntos de dados por meio dos comandos do \cref{lst:histogramas_q3}, conforme ilustrado na \Cref{fig:histogramas_temperatura}. A escala do eixo vertical foi padronizada em densidade probabilística (\texttt{prob = TRUE}), permitindo a sobreposição direta da Função de Densidade de Probabilidade (PDF) teórica $f(t)$ \cite{l14_continuous_norm}:
 \begin{equation}
     f(t) = \frac{1}{3,5 \sqrt{2\pi}} \exp\left( -\frac{1}{2} \left( \frac{t - 62}{3,5} \right)^2 \right), \quad t \in \mathbb{R}.
     \label{eq:pdf_normal_q3}
 \end{equation}
 
-A \Cref{fig:histogramas_temperatura} apresenta a visualização panorâmica (escala \textit{wide}) gerada e exportada pelo script em R para o diretório de ativos do relatório (\texttt{assets/histogramas\_temperatura.pdf}). Ambas as simulações compartilham rigorosamente os mesmos limites nos eixos horizontal ($\text{xlim} = [48, 76]^\circ\text{C}$) e vertical ($\text{ylim} = [0; 0,135]$), garantindo um comparativo isonômico sem distorções de proporção.
+\begin{listing}[H]
+\inputminted[
+    firstline=106,
+    lastline=142,
+    linenos,
+    breaklines,
+    breakanywhere,
+    frame=lines,
+    framesep=2mm,
+    fontsize=\scriptsize,
+]{r}{../codigos/Homework_2/q3.R}
+\caption{Trecho do script em R para geração dos histogramas e sobreposição da curva Normal teórica.}
+\label{lst:histogramas_q3}
+\end{listing}
 
 \begin{figure}[H]
     \centering
@@ -593,7 +796,7 @@ A \Cref{fig:histogramas_temperatura} apresenta a visualização panorâmica (esc
     \label{fig:histogramas_temperatura}
 \end{figure}
 
-A inspeção gráfica da \Cref{fig:histogramas_temperatura} evidencia a perfeita simetria das amostras em torno da média central de $62^\circ\text{C}$ e o formato característico de sino gaussiano. Observa-se que tanto o perfil de barras do algoritmo de Box-Muller quanto o do gerador \texttt{rnorm} moldam-se de forma aderente à curva de densidade teórica (em vermelho), sem apresentar desvios significativos de assimetria, curtose ou peso excessivo nas caudas. Isso ratifica a aptidão da Transformação de Box-Muller para a simulação estocástica de processos contínuos em sistemas de engenharia.
+A inspeção gráfica da \Cref{fig:histogramas_temperatura} evidencia a simetria das amostras em torno da média central de $62^\circ\text{C}$ e o formato característico de sino gaussiano. Observa-se que tanto o perfil de barras do algoritmo de Box-Muller quanto o do gerador \texttt{rnorm} aderem de forma consistente à curva de densidade teórica (em vermelho), corroborando os resultados numéricos da \Cref{tab:comparativo_q3} e validando a equivalência prática do algoritmo implementado frente ao gerador nativo do R.
 
 \section{QUESTÃO 4: Correlação e regressão linear simples}
 \label{sec:questao4}
@@ -631,7 +834,7 @@ Inicialmente, observa-se que os parâmetros definidos nas \Cref{sec:questao1,sec
 \rho_{X,T} = \frac{\operatorname{Cov}(X,T)}{\sigma_X \sigma_T}
 \label{eq:corr_pop_q4}
 \end{equation}
-é igual a $0,7$ em condições normais. Essa hipótese norteará a geração de amostras correlacionadas de $X$ e $T$, preservando as respectivas distribuições marginais por meio de um termo de erro aleatório.
+é igual a $0,75$ em condições normais. Essa hipótese norteará a geração de amostras correlacionadas de $X$ e $T$, preservando as respectivas distribuições marginais por meio de um termo de erro aleatório.
 
 \subsubsection{Cálculo das amostras de \texorpdfstring{$X$}{X}}
 Primeiramente, foram geradas $100$ amostras independentes de $X$ conforme a distribuição definida na \Cref{sec:questao1}, apresentadas no \cref{lst:amostrasX}.
@@ -767,7 +970,7 @@ Com todos os componentes definidos, geraram-se as $100$ amostras aleatórias cor
 \label{lst:calculo100}
 \end{listing}
 
-Em seguida, as amostras de $X$ e de $T$ foram emparelhadas, totalizando $100$ pares de observações $(X, T)$ gerados sob a hipótese de correlação populacional $\rho_{X,T} = 0,7$.
+Em seguida, as amostras de $X$ e de $T$ foram emparelhadas, totalizando $100$ pares de observações $(X, T)$ gerados sob a hipótese de correlação populacional $\rho_{X,T} = 0,75$.
 
 \subsection{Gráfico de dispersão e correlação de Pearson}
 \label{subsec:q4_correlacao}
@@ -797,16 +1000,16 @@ O cálculo computacional do coeficiente amostral foi realizado em R pela funçã
 \label{lst:correlacao}
 \end{listing}
 
-O resultado obtido, $r = 0,6307$, indica uma correlação linear positiva moderada a forte e próxima do parâmetro teórico estipulado ($\rho_{X,T} = 0,7$), diferindo apenas em decorrência da variabilidade amostral ($n = 100$). Em conjunto com o gráfico de dispersão, verifica-se que o procedimento da \Cref{subsec:q4_amostra} produziu variáveis $X$ e $T$ efetivamente correlacionadas.
+O resultado obtido, $r = 0,6919$, indica uma correlação linear positiva moderada a forte e próxima do parâmetro teórico estipulado ($\rho_{X,T} = 0,75$), diferindo apenas em decorrência da variabilidade amostral ($n = 100$). Em conjunto com o gráfico de dispersão, verifica-se que o procedimento da \Cref{subsec:q4_amostra} produziu variáveis $X$ e $T$ efetivamente correlacionadas.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=1\textwidth]{assets/regreção_linear.pdf}
+    \includegraphics[width=1\textwidth]{assets/regreção_linear.jpeg}
     \caption{Gráfico de dispersão entre as amostras $X$ e $T$, com a reta de regressão linear ajustada por OLS (vermelho) e seu intervalo de confiança. $\hat{T}$ representa a equação ajustada, $R^2$ o coeficiente de determinação, $r$ o coeficiente de correlação de Pearson amostral e $n$ o número de observações.}
     \label{fig:regresao}
 \end{figure}
 
-O coeficiente de Pearson amostral obtido foi de $0,6307$, indicando uma correlação linear positiva.
+O coeficiente de Pearson amostral obtido foi de $0,6919$, indicando uma correlação linear positiva.
 
 \subsection{Ajuste da regressão linear simples por OLS}
 \label{subsec:q4_ols}
@@ -855,12 +1058,10 @@ Em R, o ajuste foi efetuado por meio da função nativa \texttt{lm()} \cite{l20_
 \end{listing}
 \noindent resultando nas estimativas:
 \begin{enumerate}
-    \item $\hat{\beta}_0 = 56,6650$
-    \item $\hat{\beta}_1 = 0,9700$
+    \item $\hat{\beta}_0 = 56,1742$
+    \item $\hat{\beta}_1 = 1,0592$
 \end{enumerate}
 com a reta ajustada representada em vermelho na \cref{fig:regresao}.
-
-A regressão linear resultou nos coeficientes estimados $\hat{\beta}_0 = 56,6650$ e $\hat{\beta}_1 = 0,9700$.
 
 \subsection{Qualidade do ajuste e limitações do modelo}
 
@@ -902,11 +1103,11 @@ Os resultados obtidos para as três métricas encontram-se sintetizados na \cref
         \textbf{Parâmetro} & \textbf{Valor} & \textbf{Interpretação} \\
         \midrule
 
-        $R^2$ & 0,3978 &
+        $R^2$ & 0,4787 &
         Coeficiente de determinação moderado, correspondente ao quadrado
-        do coeficiente de Pearson amostral ($r^2 = 0,6307^2 \approx 0,3978$). \\
+        do coeficiente de Pearson amostral ($r^2 = 0,6919^2 \approx 0,4787$). \\
 
-        RSE & 2,7173 &
+        RSE & 2,5167 &
         Desvio padrão residual condizente com a dispersão
         dos resíduos observada no gráfico. \\
 
@@ -918,13 +1119,13 @@ Os resultados obtidos para as três métricas encontram-se sintetizados na \cref
     \end{tabular}
 \end{table}
 
-Conclui-se que o modelo linear captura adequadamente a tendência média entre $T$ e $X$, embora parcela relevante da variabilidade ($1 - R^2 \approx 60{,}22\%$) permaneça associada ao ruído aleatório intrínseco ao processo.
+Conclui-se que o modelo linear captura adequadamente a tendência média entre $T$ e $X$, embora parcela relevante da variabilidade ($1 - R^2 \approx 52{,}13\%$) permaneça associada ao ruído aleatório intrínseco ao processo.
 
 \phantomsection
 \section*{CONCLUSÃO}\label{sec:conclusao}
 \addcontentsline{toc}{section}{CONCLUSÃO}
 
-Este trabalho apresentou uma análise probabilística e estatística aplicada ao monitoramento de servidores web. Na Questão 1, a quantidade de requisições com processamento adicional foi modelada por uma distribuição $\text{Binomial}(50; 0,11)$, obtendo-se $E[X] = 5,5$ e estimando o parâmetro via Máxima Verossimilhança ($\hat{p}_{\text{MLE}} = 0,12$). Na Questão 2, os alertas críticos foram aproximados com sucesso pela distribuição de $\text{Poisson}(2,2125)$, demonstrando equivalência teórica em relação à Binomial exata. Na Questão 3, a temperatura da CPU foi gerada via Transformação de Box-Muller, validando a equivalência em relação ao gerador nativo do R e determinando a temperatura crítica $T_{\text{crit}} = 62,2900^\circ\text{C}$. Por fim, na Questão 4, ajustou-se um modelo de regressão linear simples via OLS, confirmando a correlação positiva ($r = 0,6307$) entre a demanda de requisições e a temperatura da CPU.
+Este trabalho apresentou uma análise probabilística e estatística aplicada ao monitoramento de servidores web. Na Questão 1, a quantidade de requisições com processamento adicional foi modelada por uma distribuição $\text{Binomial}(50; 0,11)$, obtendo-se $E[X] = 5,5$ e estimando o parâmetro via Máxima Verossimilhança ($\hat{p}_{\text{MLE}} = 0,12$). Na Questão 2, os alertas críticos foram aproximados com sucesso pela distribuição de $\text{Poisson}(2,2125)$, demonstrando equivalência teórica em relação à Binomial exata. Na Questão 3, a temperatura da CPU foi gerada via Transformação de Box-Muller, validando a equivalência em relação ao gerador nativo do R e determinando a temperatura crítica $T_{\text{crit}} = 62,2900^\circ\text{C}$. Por fim, na Questão 4, ajustou-se um modelo de regressão linear simples via OLS, confirmando a correlação positiva ($r = 0,6919$) entre a demanda de requisições e a temperatura da CPU.
 
 \newpage
 \appendix
@@ -991,5 +1192,6 @@ Os códigos a seguir apresentam o código-fonte completo desenvolvido em R para 
     fontsize=\scriptsize,
 ]{r}{../codigos/Homework_2/q_4.R}
 
+\newpage
 \bibliography{refs}
 \end{document}
