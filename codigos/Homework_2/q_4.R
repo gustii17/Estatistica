@@ -23,7 +23,7 @@ n_pares <- 100
 # Geração de X ~ Binomial(50, 0.11) conforme Questão 1
 X_obs <- rbinom(n = n_pares, size = n_lote, prob = p_req)
 
-rho_alvo <- 0.70
+rho_alvo <- 0.75
 beta_1_teorico <- rho_alvo * (sd_T / sd_X)
 sd_erro <- sd_T * sqrt(1 - rho_alvo^2)
 
