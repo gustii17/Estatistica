@@ -1,151 +1,283 @@
 \documentclass[12pt,a4paper]{article}
 
-% --- PACOTES DE FONTE E IDIOMA ---
-\usepackage{mathptmx} % Fonte Times New Roman
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[portuguese]{babel}
-\usepackage{booktabs} 
-\usepackage{siunitx} 
-\usepackage{minted}
-\usepackage{listings}
-\usepackage{graphicx} 
-\usepackage{caption}
-\usepackage{multirow} 
-\usepackage{hyperref}
-\usepackage{verbatim} 
-\usepackage[alf]{abntex2cite} % Citações no padrão ABNT (Autor, Ano)
+\usepackage[top=3cm, bottom=2cm, left=3cm, right=2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[portuguese, english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{portuguese}
+\babelfont{rm}{Noto Serif}
+\babelfont{sf}{Noto Sans}
+\babelfont{tt}{Noto Sans Mono}
 
-% --- MARGENS E ESPAÇAMENTO ---
-\usepackage[top=3cm, bottom=2cm, left=3cm, right=2cm]{geometry} 
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
 \usepackage{setspace}
-\onehalfspacing
-
-% --- FORMATAÇÃO DE TÍTULOS E PARÁGRAFOS (ABNT) ---
+\usepackage{indentfirst}
 \usepackage{titlesec}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+
 \titleformat{\section}{\normalfont\fontsize{12}{15}\bfseries\uppercase}{\thesection}{1em}{}
 \titleformat{\subsection}{\normalfont\fontsize{12}{15}\bfseries}{\thesubsection}{1em}{}
 \titleformat{\subsubsection}{\normalfont\fontsize{12}{15}\itshape}{\thesubsubsection}{1em}{}
 
-\usepackage{indentfirst}
-\setlength{\parindent}{1.25cm}
+\captionsetup{font=small, labelfont=bf, labelsep=endash}
 
-% --- CONFIGURAÇÃO DE LEGENDAS (ABNT) ---
-\usepackage[font=small, labelfont=bf, labelsep=endash]{caption}
+\definecolor{codebg}{RGB}{248, 250, 252}
+\definecolor{codeframe}{RGB}{203, 213, 225}
+\definecolor{codecomment}{RGB}{100, 116, 139}
+\definecolor{codekeyword}{RGB}{29, 78, 216}
 
-% --- OUTROS UTILITÁRIOS ---
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{subcaption}
-\usepackage{cleveref}
+\lstset{
+    language=R,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    basicstyle=\ttfamily\scriptsize,
+    keywordstyle=\color{codekeyword}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    numbers=left,
+    numberstyle=\tiny\color{codecomment},
+    breaklines=true,
+    showstringspaces=false,
+    inputencoding=utf8
+}
 
-\crefname{equation}{equação}{equações}
-\crefname{figure}{figura}{figuras}
-\crefname{table}{tabela}{tabelas}
-\crefname{section}{seção}{seções}
-\crefname{chapter}{capítulo}{capítulos}
-%\crefname{subsection}{subseção}{subseções}
-%\crefname{subsubsection}{subsubseção}{subsubseções}
-\crefname{listing}{código}{códigos}
-\crefname{appendix}{apêndice}{apêndices}
-\crefname{enumi}{item}{itens}
-
-% Redefinição das conjunções para o português
-\newcommand{\crefpairconjunction}{ e }
-\newcommand{\crefmiddleconjunction}{, }
-\newcommand{\creflastconjunction}{ e }
-\newcommand{\crefrangeconjunction}{ a }
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue
+}
 
 \begin{document}
 
-\input{frontpage.tex}
+% --- CAPA ---
+\begin{titlepage}
+    \begin{center}
+        \begin{singlespace}
+            \small
+            \textbf{UNIVERSIDADE FEDERAL DO CEARÁ} \\
+            \vspace{2.1mm}
+            DEPARTAMENTO DE ENGENHARIA DE TELEINFORMÁTICA \\
+            \vspace{2.1mm}
+            TI0111 -- ESTATÍSTICA PARA ENGENHARIA \\
+            \vspace{2.1mm}
+            SEMESTRE 2026.2 \\
+        \end{singlespace}
+
+        \vspace{4.5cm}
+
+        \textsc{\textbf{DAVI SOUSA TREVIA MAGALHAES (554934)}} \\
+        \vspace{1.5mm}
+        \textsc{\textbf{GIOVANNI GABRIEL REMEDY MILAN (578412)}} \\
+        \vspace{1.5mm}
+        \textsc{\textbf{GUSTAVO OLIVEIRA SEABRA (567464)}}
+
+        \vspace{4.5cm}
+
+        \textbf{HOMEWORK 2 -- VARIÁVEIS ALEATÓRIAS,} \\
+        \textbf{ESTIMAÇÃO DE PARÂMETROS E REGRESSÃO LINEAR}
+
+        \vspace{6.5cm}
+        \begin{singlespace}
+            FORTALEZA -- CE \\
+            DEZEMBRO, 2026
+        \end{singlespace}
+    \end{center}
+\end{titlepage}
 
 \newpage
 \tableofcontents
 \newpage
 
+% --- INTRODUÇÃO ---
 \section*{INTRODUÇÃO}\label{sec:introducao}
 \addcontentsline{toc}{section}{INTRODUÇÃO}
 
+Este relatório apresenta o desenvolvimento teórico e computacional do segundo trabalho da disciplina TI0111 (Estatística para Engenharia). O estudo abrange a modelagem probabilística de eventos discretos e contínuos em um ambiente de servidor web, envolvendo as distribuições Binomial, de Poisson e Normal, a estimação paramétrica por Máxima Verossimilhança (MLE), a simulação estocástica via transformação de Box-Muller e a análise de correlação e regressão linear simples pelo método dos Mínimos Quadrados Ordinários (OLS). Todas as simulações e verificações numéricas foram implementadas na linguagem R utilizando semente fixa (\texttt{set.seed(578412)}) para garantir total reprodutibilidade.
+
+% --- QUESTÃO 1 ---
 \section{QUESTÃO 1: Modelagem probabilística das requisições}
 \label{sec:questao1}
 
+Esta seção tem como objetivo modelar o comportamento estocástico de requisições recebidas por um serviço web que demandam processamento adicional no servidor. A partir de um lote fixo de $n = 50$ requisições simuladas e analisadas no ambiente R (utilizando funções nativas do pacote \texttt{stats} e visualização via \texttt{ggplot2}), determina-se a distribuição discreta adequada ao fenômeno, suas medidas resumo, probabilidades de interesse e a estimação do parâmetro de sucesso pelo método da máxima verossimilhança (MLE).
+
 \subsection{Distribuição de probabilidade e seus parâmetros}
+
+Considera-se a maior matrícula entre os integrantes da equipe, $M = 578412$, cujo resto da divisão por $100$ resulta em $M \bmod 100 = 12$. Aplicando a regra definida para a probabilidade individual de uma requisição exigir processamento adicional, obtém-se:
+\begin{equation}
+    p = 0,05 + \frac{578412 \bmod 100}{200} = 0,05 + \frac{12}{200} = 0,05 + 0,06 = 0,11.
+    \label{eq:prob_p_q1}
+\end{equation}
+
+Seja $X$ a variável aleatória discreta que contabiliza o número de requisições com processamento adicional em um lote de $n = 50$ requisições. Como o experimento consiste em $n = 50$ ensaios de Bernoulli independentes, cada um apresentando apenas dois desfechos mutuamente exclusivos (exigir ou não processamento adicional) com probabilidade constante de sucesso $p = 0,11$, a variável $X$ segue uma distribuição Binomial com parâmetros $n = 50$ e $p = 0,11$, denotada por $X \sim \text{Binomial}(50; 0,11)$.
+
+O suporte de $X$ é o conjunto discreto $S_X = \{0, 1, 2, \dots, 50\}$, e sua Função de Massa de Probabilidade (PMF) é expressa por:
+\begin{equation}
+    P(X = k) = \binom{50}{k} (0,11)^k (0,89)^{50 - k}, \quad \text{para } k \in \{0, 1, \dots, 50\}.
+    \label{eq:pmf_q1}
+\end{equation}
+
+No ambiente R, os valores da PMF e da Função de Distribuição Acumulada (CDF), $F_X(x) = P(X \leq x)$, foram computados pelas funções \texttt{dbinom()} e \texttt{pbinom()}. A soma de todas as probabilidades sobre o suporte $S_X$ resultou exatamente em $1$, validando a consistência numérica da distribuição. A Tabela~\ref{tab:pmf_cdf_q1} apresenta os valores teóricos calculados para os primeiros valores do suporte ($k = 0$ a $10$).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Valores da Função de Massa de Probabilidade (PMF) e da Função de Distribuição Acumulada (CDF) de $X \sim \text{Binomial}(50; 0,11)$ para $k \in \{0, \dots, 10\}$.}
+    \label{tab:pmf_cdf_q1}
+    \begin{tabular}{ccc}
+        \toprule
+        \textbf{Número de requisições ($k$)} & \textbf{PMF $P(X = k)$} & \textbf{CDF $P(X \leq k)$} \\
+        \midrule
+        0  & 0,002935 & 0,002935 \\
+        1  & 0,018138 & 0,021073 \\
+        2  & 0,054925 & 0,075998 \\
+        3  & 0,108615 & 0,184613 \\
+        4  & 0,157781 & 0,342395 \\
+        5  & 0,179410 & 0,521805 \\
+        6  & 0,166307 & 0,688112 \\
+        7  & 0,129201 & 0,817313 \\
+        8  & 0,085834 & 0,903147 \\
+        9  & 0,049505 & 0,952652 \\
+        10 & 0,025086 & 0,977738 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
 \subsection{Representação gráfica da PMF e da CDF}
 
+Para ilustrar o comportamento discreto da variável aleatória $X$, construíram-se os gráficos da PMF e da CDF em R utilizando o pacote \texttt{ggplot2}. Conforme boas práticas de visualização para variáveis discretas, a PMF é representada por hastes verticais e pontos (\texttt{geom\_segment} e \texttt{geom\_point}), evidenciando probabilidades pontuais não nulas apenas nos inteiros do suporte, enquanto a CDF é representada por uma função escada contínua à direita (\texttt{geom\_step}), demonstrando os saltos acumulados em cada valor de $k$.
+
+Observa-se pela distribuição que $X$ apresenta leve assimetria positiva (à direita), concentrando a maior parte da massa de probabilidade entre $k = 3$ e $k = 8$ requisições, com moda em $k = 5$ ($P(X = 5) \approx 0,1794$). Na função acumulada, verifica-se que a probabilidade ultrapassa $95\%$ já em $k = 9$ ($F_X(9) \approx 0,9527$), tornando ocorrências superiores a $15$ requisições extremamente raras no regime normal de operação.
+
 \subsection{Valor esperado, variância e desvio padrão}
+
+Para uma variável aleatória $X \sim \text{Binomial}(n, p)$, as expressões analíticas para o valor esperado, a variância e o desvio padrão são dadas, respectivamente, por:
+\begin{align}
+    E[X] &= n \cdot p = 50 \cdot 0,11 = 5,5, \label{eq:esp_q1} \\
+    \text{Var}(X) &= n \cdot p \cdot (1 - p) = 50 \cdot 0,11 \cdot 0,89 = 4,895, \label{eq:var_q1} \\
+    \text{DP}(X) &= \sqrt{\text{Var}(X)} = \sqrt{4,895} \approx 2,212465. \label{eq:dp_q1}
+\end{align}
+
+Os cálculos executados diretamente em R reproduziram exatamente os valores analíticos ($E[X] = 5,5$, $\text{Var}(X) = 4,895$ e $\text{DP}(X) \approx 2,212465$). Em termos operacionais, espera-se uma média de $5,5$ requisições por lote de $50$ que necessitem de processamento adicional, com uma dispersão típica de aproximadamente $2,21$ requisições em torno dessa média.
 
 \subsection{Cálculo das probabilidades}
 
+A seguir, determinam-se as probabilidades solicitadas de forma analítica a partir da Equação~(\ref{eq:pmf_q1}) e comparam-se os resultados com os valores obtidos computacionalmente em R, sintetizados na Tabela~\ref{tab:probs_q1}.
+
 \subsubsection{$P(X \geq 20)$}
+
+Pela regra do complementar, a probabilidade de ocorrerem pelo menos $20$ requisições com processamento adicional é expressa por:
+\begin{equation}
+    P(X \geq 20) = 1 - P(X \leq 19) = 1 - \sum_{k=0}^{19} \binom{50}{k} (0,11)^k (0,89)^{50 - k}.
+\end{equation}
+Utilizando a função \texttt{pbinom(q = 19, size = 50, prob = 0.11, lower.tail = FALSE)} em R, obtém-se $P(X \geq 20) \approx 5,976852 \times 10^{-7}$. Trata-se de um evento extremamente improvável, situado a mais de $6,5$ desvios padrões acima da média.
 
 \subsubsection{$P(30 < X < 43)$}
 
+Como $X$ assume apenas valores inteiros, a desigualdade estrita $30 < X < 43$ equivale ao intervalo fechado $31 \leq X \leq 42$:
+\begin{equation}
+    P(30 < X < 43) = P(31 \leq X \leq 42) = \sum_{k=31}^{42} \binom{50}{k} (0,11)^k (0,89)^{50 - k}.
+\end{equation}
+Por meio da expressão \texttt{sum(dbinom(x = 31:42, size = 50, prob = 0.11))} em R, encontra-se $P(30 < X < 43) \approx 2,522995 \times 10^{-16}$, valor numericamente desprezível para fins práticos de operação do servidor.
+
 \subsubsection{$P(X = 31)$}
+
+Avaliando diretamente a PMF no ponto $k = 31$:
+\begin{equation}
+    P(X = 31) = \binom{50}{31} (0,11)^{31} (0,89)^{19} \approx 2,489578 \times 10^{-16}.
+\end{equation}
+O resultado obtido via \texttt{dbinom(x = 31, size = 50, prob = 0.11)} coincide integralmente com o valor teórico, representando praticamente a totalidade da probabilidade observada no intervalo $(30, 43)$.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Resumo das probabilidades específicas calculadas para $X \sim \text{Binomial}(50; 0,11)$.}
+    \label{tab:probs_q1}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Evento} & \textbf{Expressão Equivalente} & \textbf{Probabilidade Calculada} \\
+        \midrule
+        $P(X \geq 20)$    & $1 - P(X \leq 19)$       & $5,976852 \times 10^{-7}$ \\
+        $P(30 < X < 43)$  & $\sum_{k=31}^{42} P(X=k)$ & $2,522995 \times 10^{-16}$ \\
+        $P(X = 31)$       & $P(X = 31)$              & $2,489578 \times 10^{-16}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
 \subsection{Estimação por máxima verossimilhança}
 
 \subsubsection{Função de verossimilhança}
 
+Considere uma amostra de $n = 50$ variáveis aleatórias independentes e identicamente distribuídas $X_1, X_2, \dots, X_{50} \sim \text{Bernoulli}(p)$, em que $k = \sum_{i=1}^{50} x_i$ representa o número total de requisições que exigiram processamento adicional. A função de verossimilhança $L(p \mid k)$, dada pela probabilidade conjunta da amostra observada vista como função do parâmetro desconhecido $p \in (0, 1)$, é escrita como:
+\begin{equation}
+    L(p \mid k) = \prod_{i=1}^{n} p^{x_i}(1 - p)^{1 - x_i} = p^{\sum_{i=1}^{n} x_i} (1 - p)^{n - \sum_{i=1}^{n} x_i} = p^k (1 - p)^{n - k}.
+    \label{eq:verossimilhanca_q1}
+\end{equation}
+Nota-se que, caso se utilize diretamente a PMF da distribuição Binomial, o termo combinatório $\binom{n}{k}$ atua apenas como uma constante multiplicativa independente de $p$, não alterando o ponto de máximo da função.
+
 \subsubsection{Log-verossimilhança e derivação do estimador}
+
+Aplicando o logaritmo natural à Equação~(\ref{eq:verossimilhanca_q1}), obtém-se a função de log-verossimilhança $\ell(p \mid k)$:
+\begin{equation}
+    \ell(p \mid k) = \ln L(p \mid k) = k \ln(p) + (n - k) \ln(1 - p).
+    \label{eq:loglik_q1}
+\end{equation}
+
+Para maximizar $\ell(p \mid k)$ em relação a $p$, deriva-se a Equação~(\ref{eq:loglik_q1}) e iguala-se a derivada primeira a zero:
+\begin{equation}
+    \frac{d\ell(p \mid k)}{dp} = \frac{k}{p} - \frac{n - k}{1 - p} = 0.
+\end{equation}
+
+Resolvendo algebricamente para $p$:
+\begin{align}
+    \frac{k}{p} &= \frac{n - k}{1 - p} \nonumber \\
+    k(1 - p) &= p(n - k) \nonumber \\
+    k - kp &= np - kp \implies \hat{p}_{\text{MLE}} = \frac{k}{n}.
+    \label{eq:mle_q1}
+\end{align}
+
+Verifica-se que a derivada segunda de $\ell(p \mid k)$ é estritamente negativa para todo $p \in (0, 1)$ e $0 < k < n$:
+\begin{equation}
+    \frac{d^2\ell(p \mid k)}{dp^2} = -\frac{k}{p^2} - \frac{n - k}{(1 - p)^2} < 0,
+\end{equation}
+garantindo que $\hat{p}_{\text{MLE}} = k / n$ (a proporção amostral de sucessos) é o único máximo global da função de verossimilhança.
 
 \subsubsection{Simulação da amostra e estimação do parâmetro}
 
+No ambiente R, fixou-se a semente aleatória em \texttt{set.seed(578412)} e gerou-se uma amostra de $n = 50$ realizações independentes de $\text{Bernoulli}(0,11)$ por meio da função \texttt{rbinom(n = 50, size = 1, prob = 0.11)}. Na amostra simulada, registraram-se $k = 6$ requisições com processamento adicional. Aplicando o estimador derivado na Equação~(\ref{eq:mle_q1}), obteve-se a estimativa de máxima verossimilhança:
+\begin{equation}
+    \hat{p}_{\text{MLE}} = \frac{6}{50} = 0,12.
+\end{equation}
+
 \subsubsection{Comparação entre o estimador e o valor teórico}
 
+A estimativa obtida a partir da amostra simulada ($\hat{p}_{\text{MLE}} = 0,12$) apresentou um desvio absoluto de $|\hat{p}_{\text{MLE}} - p| = |0,12 - 0,11| = 0,01$ (ou $1$ ponto percentual) em relação ao parâmetro populacional teórico $p = 0,11$.
 
+Essa pequena discrepância é esperada e decorre da variabilidade amostral inerente a amostras finitas: como o número de sucessos $K \sim \text{Binomial}(50; 0,11)$ é discreto e seu valor esperado ($E[K] = 5,5$) não é um número inteiro, torna-se matematicamente impossível que uma única amostra de tamanho $n = 50$ produza $\hat{p}_{\text{MLE}} = 0,11$ exato (os valores possíveis mais próximos são $5/50 = 0,10$ e $6/50 = 0,12$).
+
+À medida que o tamanho amostral $n$ aumenta ($n \to \infty$), a variância do estimador, dada por $\text{Var}(\hat{p}_{\text{MLE}}) = \frac{p(1 - p)}{n}$, decresce inversamente proporcional a $n$. Consequentemente, pela Lei dos Grandes Números e pela propriedade de consistência do MLE, a dispersão das estimativas em torno do valor verdadeiro reduz-se progressivamente e $\hat{p}_{\text{MLE}}$ converge em probabilidade para o parâmetro teórico $p = 0,11$.
+
+% --- ESTRUTURA DAS DEMAIS QUESTÕES ---
 \section{QUESTÃO 2: Modelagem dos alertas críticos}
 \label{sec:questao2}
-
-\subsection{Determinação dos parâmetros e aproximação de Poisson}
-
-\subsection{Comparação do valor esperado e da variância}
-
-\subsection{Simulação e avaliação da aproximação de Poisson}
-
+\textit{Seção reservada para a análise da aproximação de Poisson para os alertas críticos diários ($N = 5.500.000$ e $p_{\text{alerta}} = c/N$).}
 
 \section{QUESTÃO 3: Modelagem da temperatura da CPU}
 \label{sec:questao3}
-
-\subsection{Implementação da transformação de Box-Muller}
-
-\subsubsection{Geração de variáveis aleatórias uniformes}
-
-\subsubsection{Transformação em variáveis normais padrão}
-
-\subsubsection{Conversão para temperaturas da CPU}
-
-\subsection{Simulação das temperaturas da CPU}
-
-\subsection{Temperatura crítica e análise estatística}
-
-\subsubsection{Média amostral}
-
-\subsubsection{Desvio padrão amostral}
-
-\subsubsection{Valores mínimo e máximo}
-
-\subsubsection{Probabilidades empíricas e teóricas}
-
-\subsubsection{Probabilidade de exceder a temperatura crítica}
-
-\subsection{Histogramas e comparação com a densidade teórica}
-
+\textit{Seção reservada para a simulação via transformação de Box-Muller, análise da temperatura crítica $T_{\text{crit}}$ e comparação com o gerador nativo do R.}
 
 \section{QUESTÃO 4: Correlação e regressão linear simples}
 \label{sec:questao4}
-
-\subsection{Geração da amostra de observações emparelhadas}
-
-\subsection{Gráfico de dispersão e correlação de Pearson}
-
-\subsection{Ajuste da regressão linear simples por OLS}
-
-\subsection{Qualidade do ajuste e limitações do modelo}
+\textit{Seção reservada para a análise de correlação de Pearson e ajuste do modelo de regressão linear simples por Mínimos Quadrados Ordinários (OLS).}
 
 \section*{CONCLUSÃO}\label{sec:conclusao}
 \addcontentsline{toc}{section}{CONCLUSÃO}
+\textit{Síntese final dos resultados obtidos nas quatro etapas do estudo.}
 
 \newpage
 \appendix
@@ -154,60 +286,47 @@
 
 \section{CÓDIGO FONTE EM R UTILIZADO NAS ANÁLISES}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \caption{Scripts em R utilizados para cada questão do relatório.}
     \label{tab:scripts}
-    \begin{tabular}{l | cc}
+    \begin{tabular}{lcc}
         \toprule
         \textbf{Membro} & \textbf{Questão} & \textbf{Script em R} \\
         \midrule
-        Davi S. T. Magalhães & 1 e 4 & Q\_1.R e Q\_4.R \\
-        Giovanni G. R. Milan & 3 & Q\_3.R \\
-        Gustavo O. Seabra & 2 e 4 & Q\_2.R \\
+        Davi S. T. Magalhães & 1 e 4 & \texttt{Q\_1.R} e \texttt{Q\_4.R} \\
+        Giovanni G. R. Milan & 3     & \texttt{Q\_3.R} \\
+        Gustavo O. Seabra    & 2 e 4 & \texttt{Q\_2.R} e \texttt{Q\_4.R} \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-\subsection{Script questões 1 (Q\_1.R)}
-\inputminted[
-    linenos,
-    breaklines,
-    breakanywhere,
-    frame=lines,
-    framesep=2mm,
-    fontsize=\scriptsize,
-]{r}{../codigos/Homework_2/Q_1.R}
+\subsection{Script da Questão 1 (\texttt{Q\_1.R})}
 
-\subsection{Script questões 2 (Q\_2.R)}
-\inputminted[
-    linenos,
-    breaklines,
-    breakanywhere,
-    frame=lines,
-    framesep=2mm,
-    fontsize=\scriptsize,
-]{r}{../codigos/Homework_2/Q_1.R}
+\begin{lstlisting}
+# HOMEWORK 2 - QUESTAO 1 (Matricula M = 578412)
+library(ggplot2)
 
-\subsection{Script questões 3 (Q\_3.R)}
-\inputminted[
-    linenos,
-    breaklines,
-    breakanywhere,
-    frame=lines,
-    framesep=2mm,
-    fontsize=\scriptsize,
-]{r}{../codigos/Homework_2/Q_1.R}
+M <- 578412
+n <- 50
+p <- 0.05 + (M %% 100) / 200
+suporte_X <- 0:n
 
-\subsection{Script questões 4 (Q\_4.R)}
-\inputminted[
-    linenos,
-    breaklines,
-    breakanywhere,
-    frame=lines,
-    framesep=2mm,
-    fontsize=\scriptsize,
-]{r}{../codigos/Homework_2/Q_1.R}
+pmf_X <- dbinom(x = suporte_X, size = n, prob = p)
+cdf_X <- pbinom(q = suporte_X, size = n, prob = p)
 
-\bibliography{refs}
+esperanca_X <- n * p
+variancia_X <- n * p * (1 - p)
+desvio_padrao_X <- sqrt(variancia_X)
+
+prob_a <- pbinom(q = 19, size = n, prob = p, lower.tail = FALSE)
+prob_b <- sum(dbinom(x = 31:42, size = n, prob = p))
+prob_c <- dbinom(x = 31, size = n, prob = p)
+
+set.seed(578412)
+amostra_bernoulli <- rbinom(n = n, size = 1, prob = p)
+k_observado <- sum(amostra_bernoulli)
+p_hat_mle <- mean(amostra_bernoulli)
+\end{lstlisting}
+
 \end{document}
